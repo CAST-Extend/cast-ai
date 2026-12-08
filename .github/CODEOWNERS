@@ -1,9 +1,9 @@
 # Global owners — repo config, workflows, docs
-* @cgufflet @obonsignour @raghumadhava
+* @cgufflet @obonsignour @raghumadhava @moonycast
 
 # Validated assets — reviewers only.
 # The validate-contributor-scope workflow blocks contributor PRs that touch this path.
-/official/ @cgufflet @obonsignour @raghumadhava
+/official/ @cgufflet @obonsignour @raghumadhava @moonycast
 
 # Incoming submissions — open to all contributors, reviewer approval required to merge.
-/community/ @cgufflet @obonsignour @raghumadhava
+/community/ @cgufflet @obonsignour @raghumadhava @moonycast

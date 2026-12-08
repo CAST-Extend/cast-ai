@@ -15,7 +15,7 @@ community/     submitted assets pending review
 
 ```
 <asset-name>/
-  README.md           standardized description (see template in CONTRIBUTING.md)
+  README.md           standardized description (see template in .github/CONTRIBUTING.md)
   skills/             provider-agnostic prompt definitions
   copilot/            GitHub Copilot adapter (.github/, .vscode/)
   claude/             Claude Code adapter (.claude/)

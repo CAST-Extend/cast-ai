@@ -2,8 +2,8 @@
 
 ## How it works
 
-- `to_be_validated/` — open to all contributors. Create a folder, add your asset, open a PR.
-- `assets/` — reviewers move assets here after testing and validation.
+- `community/` — open to all contributors. Create a folder, add your asset, open a PR.
+- `official/` — reviewers move assets here after testing and validation.
 
 ## Transforming a skill into an asset
 
@@ -61,19 +61,19 @@ Do the following steps:
 5. **Check for secrets**: scan all generated files for hardcoded API keys, tokens,
    domain IDs, UUIDs, or URLs that look like real endpoints. Replace with placeholders.
 
-Place the result under `to_be_validated/<asset-name>/` and open a PR.
+Place the result under `community/<asset-name>/` and open a PR.
 ```
 
 ---
 
 ## Submitting an asset
 
-1. Create a folder under `to_be_validated/<your-asset-name>/` (lowercase, hyphen-separated).
+1. Create a folder under `community/<your-asset-name>/` (lowercase, hyphen-separated).
 2. Add a `README.md` using the template below.
 3. Add your asset files (skills, provider adapters).
-4. Open a PR against `main`. CI will check that your changes stay within `to_be_validated/`.
+4. Open a PR against `main`. CI will check that your changes stay within `community/`.
 
-A reviewer will test the asset and either request changes or move it to `assets/`. To revise an asset that has already been validated, see
+A reviewer will test the asset and either request changes or move it to `official/`. To revise an asset that has already been validated, see
 [Updating a validated asset](#updating-a-validated-asset).
 
 
@@ -91,7 +91,7 @@ You don't need a CAST account or a `castsoftware.com` email — any GitHub accou
    git remote add upstream https://github.com/CAST-Extend/cast-ai.git
    git checkout -b <your-asset-name>
    ```
-3. **Add your asset** under `to_be_validated/<your-asset-name>/` following [Submitting an asset](#submitting-an-asset).
+3. **Add your asset** under `community/<your-asset-name>/` following [Submitting an asset](#submitting-an-asset).
 4. **Commit and push** to your fork:
    ```bash
    git push -u origin <your-asset-name>
@@ -107,21 +107,21 @@ git rebase upstream/main
 
 Notes:
 - For first-time contributors, a maintainer must approve the CI run before checks start — this is a standard GitHub safeguard, not a rejection.
-- The scope check fails if your PR touches anything outside `to_be_validated/` (including root files such as `README.md`).
+- The scope check fails if your PR touches anything outside `community/` (including root files such as `README.md`).
 - Testing an asset end-to-end requires access to the CAST products it uses (Highlight, Imaging, …) and their API keys. If you don't have them, say so in the PR description and a reviewer will validate it.
 
 ---
 
 ## Updating a validated asset
 
-Already-validated assets live in `assets/` and cannot be edited directly — CI rejects any PR that touches `assets/`. To submit a new version, route it back through validation:
+Already-validated assets live in `official/` and cannot be edited directly — CI rejects any PR that touches `official/`. To submit a new version, route it back through validation:
 
-1. Copy the validated asset from `assets/<asset-name>/` into `to_be_validated/<asset-name>/`. **Keep the same folder name** — this is
+1. Copy the validated asset from `official/<asset-name>/` into `community/<asset-name>/`. **Keep the same folder name** — this is
    how reviewers know it's an update, not a new asset.
 3. Make your changes. Bump the `Version` in `README.md`,  and update `Asset Status` if the maturity level changed (e.g. Pilot-ready → Production-tested)
 4. Open a PR against `main`. In the description, note that this is an update to an existing asset and summarize what changed. 
 
-A reviewer diffs your version against the current `assets/<asset-name>/`, re-validates it end-to-end, and a maintainer overwrites the `assets/` copy. Versioning is tracked through git history — do not encode version numbers in the folder name.
+A reviewer diffs your version against the current `official/<asset-name>/`, re-validates it end-to-end, and a maintainer overwrites the `official/` copy. Versioning is tracked through git history — do not encode version numbers in the folder name.
 
 ---
 
@@ -180,7 +180,7 @@ A reviewer diffs your version against the current `assets/<asset-name>/`, re-val
 ## Asset folder layout
 
 ```
-to_be_validated/<asset-name>/
+community/<asset-name>/
   README.md
   skills/             provider-agnostic prompts and workflow definitions
   copilot/            GitHub Copilot adapter (drop into project root)
@@ -200,7 +200,7 @@ Provider adapters are optional — submit what you have. Other contributors can 
 
 ## Rules
 
-- Only modify files under `to_be_validated/`. The CI workflow rejects PRs that touch `assets/`.
+- Only modify files under `community/`. The CI workflow rejects PRs that touch `official/`.
 - Asset names are lowercase, hyphen-separated.
 - Workflows must be grounded in CAST data — do not rely on raw source code scanning alone.
 - Do not commit secrets, API keys, or personal credentials.
@@ -215,4 +215,4 @@ Reviewers validate that the asset:
   update and replaces that asset*
 
 
-Approved assets are moved from `to_be_validated/` to `assets/` by a maintainer.
+Approved assets are moved from `community/` to `official/` by a maintainer.
