@@ -7,15 +7,15 @@ Each asset encodes a specific AI-assisted engineering workflow grounded in CAST 
 ## Repository structure
 
 ```
-assets/       validated, reviewed assets ready to use
-to_be_validated/     submitted assets pending review
+official/       validated, reviewed assets ready to use
+community/     submitted assets pending review
 ```
 
 ### Asset layout
 
 ```
 <asset-name>/
-  README.md           standardized description (see template in CONTRIBUTING.md)
+  README.md           standardized description (see template in .github/CONTRIBUTING.md)
   skills/             provider-agnostic prompt definitions
   copilot/            GitHub Copilot adapter (.github/, .vscode/)
   claude/             Claude Code adapter (.claude/)
@@ -27,19 +27,19 @@ Not every asset supports every provider. Check the asset's README for the list o
 
 ## Using an asset
 
-1. Browse `assets/` and pick the asset that fits your use case.
+1. Browse `official/` and pick the asset that fits your use case.
 2. Check its README for prerequisites (CAST products, MCP config, LLM access).
 3. Copy the provider adapter folder contents into the root of your project repository.
 
 ## Assets
 
-See [`assets/`](assets/) for the full catalog of validated assets.
+See [`official/`](official/) for the full catalog of validated assets.
 
-See [`to_be_validated/`](to_be_validated/) for assets currently under review.
+See [`community/`](community/) for assets currently under review.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+See [CONTRIBUTING.md](.github/CONTRIBUTING.md).
 
 ## License
 
