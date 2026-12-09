@@ -3,7 +3,22 @@
 ## How it works
 
 - `community/` — open to all contributors. Create a folder, add your asset, open a PR.
-- `official/` — reviewers move assets here after testing and validation.
+  No review is required and none is guaranteed — contribute at your own pace,
+  and anyone adopting a community asset does so at their own discretion.
+- `official/` — built and maintained by CAST.
+
+## What we welcome
+
+Any AI-assisted workflow grounded in CAST products (Imaging, Highlight, Gatekeeper)
+that helps users get more value from them — code review skills, remediation
+workflows, analysis prompts, and similar.
+
+## What we don't accept
+
+CAST does not pre-review submissions, but may remove, without notice, anything that:
+- Violates GitHub's or CAST's acceptable use policies
+- Contains malicious code, security exploits, or content intended to harm users or systems
+- Infringes third-party IP, or contains secrets/credentials
 
 ## Transforming a skill into an asset
 
@@ -71,11 +86,15 @@ Place the result under `community/<asset-name>/` and open a PR.
 1. Create a folder under `community/<your-asset-name>/` (lowercase, hyphen-separated).
 2. Add a `README.md` using the template below.
 3. Add your asset files (skills, provider adapters).
-4. Open a PR against `main`. CI will check that your changes stay within `community/`.
+4. Open a PR against `main` (not a feature branch of someone else's fork, and not `staged`).
+5. CI checks that your changes stay within `community/`. A bot also leaves one
+   (auto-updating, non-blocking) comment flagging any filenames that might
+   conflict with something an adopter already has — informational only, it
+   never blocks your PR. See [NAMING_GUIDELINES.md](NAMING_GUIDELINES.md).
 
-A reviewer will test the asset and either request changes or move it to `official/`. To revise an asset that has already been validated, see
-[Updating a validated asset](#updating-a-validated-asset).
-
+Testing end-to-end requires access to the CAST products an asset uses. If you
+don't have them, say so in your PR description — CAST does not test or
+validate community submissions on your behalf.
 
 ---
 
@@ -109,19 +128,6 @@ Notes:
 - For first-time contributors, a maintainer must approve the CI run before checks start — this is a standard GitHub safeguard, not a rejection.
 - The scope check fails if your PR touches anything outside `community/` (including root files such as `README.md`).
 - Testing an asset end-to-end requires access to the CAST products it uses (Highlight, Imaging, …) and their API keys. If you don't have them, say so in the PR description and a reviewer will validate it.
-
----
-
-## Updating a validated asset
-
-Already-validated assets live in `official/` and cannot be edited directly — CI rejects any PR that touches `official/`. To submit a new version, route it back through validation:
-
-1. Copy the validated asset from `official/<asset-name>/` into `community/<asset-name>/`. **Keep the same folder name** — this is
-   how reviewers know it's an update, not a new asset.
-3. Make your changes. Bump the `Version` in `README.md`,  and update `Asset Status` if the maturity level changed (e.g. Pilot-ready → Production-tested)
-4. Open a PR against `main`. In the description, note that this is an update to an existing asset and summarize what changed. 
-
-A reviewer diffs your version against the current `official/<asset-name>/`, re-validates it end-to-end, and a maintainer overwrites the `official/` copy. Versioning is tracked through git history — do not encode version numbers in the folder name.
 
 ---
 
@@ -200,19 +206,6 @@ Provider adapters are optional — submit what you have. Other contributors can 
 
 ## Rules
 
-- Only modify files under `community/`. The CI workflow rejects PRs that touch `official/`.
+- Only modify files under `community/`. CI rejects PRs that touch `official/`.
 - Asset names are lowercase, hyphen-separated.
-- Workflows must be grounded in CAST data — do not rely on raw source code scanning alone.
 - Do not commit secrets, API keys, or personal credentials.
-
-## Review process
-
-Reviewers validate that the asset:
-- Works end-to-end with the declared prerequisites
-- Follows the README template
-- Does not duplicate an existing validated asset, *unless it is submitted under
-  the same folder name as an existing asset, in which case it is treated as an
-  update and replaces that asset*
-
-
-Approved assets are moved from `community/` to `official/` by a maintainer.

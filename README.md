@@ -7,8 +7,8 @@ Each asset encodes a specific AI-assisted engineering workflow grounded in CAST 
 ## Repository structure
 
 ```
-official/       validated, reviewed assets ready to use
-community/     submitted assets pending review
+official/       built and maintained by CAST
+community/      contributed by the community — not maintained, reviewed, or supported by CAST
 ```
 
 ### Asset layout
@@ -33,9 +33,9 @@ Not every asset supports every provider. Check the asset's README for the list o
 
 ## Assets
 
-See [`official/`](official/) for the full catalog of validated assets.
+See [`official/`](official/) for assets built and maintained by CAST.
 
-See [`community/`](community/) for assets currently under review.
+See [`community/`](community/) for assets contributed and maintained by the community. CAST does not review, validate, or maintain these — use at your own discretion.
 
 ## Contributing
 
