@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Naming-collision advisory for community/ assets.
+"""Naming-collision advisory for community/ toolkits.
 
 Informational only: this script never fails a build and never blocks a PR.
 It looks for generic file names (agent.md, settings.json, ...) that could
-silently overwrite a file an adopter already has when they copy an asset into
+silently overwrite a file an adopter already has when they copy a toolkit into
 their own project, and suggests a "castsoftware-" prefix.
 
 Usage:
@@ -23,9 +23,9 @@ import sys
 
 PREFIX = "castsoftware-"
 BOT_MARKER = "<!-- naming-check-bot -->"
-NOTICE_KEY = "castsoftware community asset"
+NOTICE_KEY = "castsoftware community toolkit"
 MERGE_NOTICE = (
-    "<!-- castsoftware community asset: "
+    "<!-- castsoftware community toolkit: "
     "merge this into your existing file; do not overwrite it. -->"
 )
 GUIDE = ".github/NAMING_GUIDELINES.md"
@@ -131,7 +131,7 @@ def format_markdown(total, renames, fixed_hits):
         out.append("No naming concerns found in the changed files.")
         return "\n".join(out)
     out.append("%d thing(s) worth a look. Generic file names can silently overwrite a "
-               "file an adopter already has when they copy your asset into their project. "
+               "file an adopter already has when they copy your toolkit into their project. "
                "A `castsoftware-` prefix avoids that." % n)
     if renames:
         out += ["", "**Suggested renames (optional)** - run from the repository root:", "",
@@ -143,9 +143,9 @@ def format_markdown(total, renames, fixed_hits):
         out += ["- `%s`" % p for p in fixed_hits]
         out.append("")
         out.append("Add a one-line note to the file saying it is from a CAST community "
-                   "asset and should be merged, not overwritten (see the guide).")
+                   "toolkit and should be merged, not overwritten (see the guide).")
     out += ["", "To apply the renames automatically, run "
-            "`python3 scripts/check_naming.py <path-to-your-asset> --fix`. "
+            "`python3 scripts/check_naming.py <path-to-your-toolkit> --fix`. "
             "More details in [NAMING_GUIDELINES.md]"
             "(https://github.com/CAST-Extend/cast-ai/blob/main/%s)." % GUIDE]
     return "\n".join(out)
@@ -168,7 +168,7 @@ def add_merge_notice(path):
     """Insert the one-line merge notice at the top of a Markdown file."""
     if not path.lower().endswith(".md"):
         return ("not added: this file type cannot hold a comment safely "
-                "(JSON would break) - mention the merge note in your asset README instead")
+                "(JSON would break) - mention the merge note in your toolkit README instead")
     with open(path, "rb") as fh:
         raw = fh.read()
     bom = b"\xef\xbb\xbf" if raw.startswith(b"\xef\xbb\xbf") else b""
@@ -195,11 +195,11 @@ def run_fix(renames, fixed_hits):
         print("warning  %s is fixed by the AI tool - NOT renamed. Merge, don't overwrite." % p)
         print("         %s" % add_merge_notice(p))
     if renames:
-        print("\nRemember to update any file in your asset that references a renamed file.")
+        print("\nRemember to update any file in your toolkit that references a renamed file.")
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Advisory check for generic file names in community assets.")
+    ap = argparse.ArgumentParser(description="Advisory check for generic file names in community toolkits.")
     ap.add_argument("paths", nargs="+", help="files or folders to check")
     ap.add_argument("--fix", action="store_true",
                     help="rename flagged files with git mv and add merge notices to platform-fixed files")

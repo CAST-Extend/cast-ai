@@ -71,7 +71,7 @@ Place the result under `community/<asset-name>/` and open a PR.
 1. Create a folder under `community/<your-asset-name>/` (lowercase, hyphen-separated).
 2. Add a `README.md` using the template below.
 3. Add your asset files (skills, provider adapters).
-4. Open a PR against `main`. CI will check that your changes stay within `community/`. A bot may also leave one comment (updated on each push) suggesting file names that could collide with files adopters already have. It is informational only and never blocks your PR. See [NAMING_GUIDELINES.md](NAMING_GUIDELINES.md).
+4. Open a PR against `main`. CI will check that your changes stay within `community/`.
 
 A reviewer will test the asset and either request changes or move it to `official/`. To revise an asset that has already been validated, see
 [Updating a validated asset](#updating-a-validated-asset).
@@ -204,7 +204,6 @@ Provider adapters are optional — submit what you have. Other contributors can 
 - Asset names are lowercase, hyphen-separated.
 - Workflows must be grounded in CAST data — do not rely on raw source code scanning alone.
 - Do not commit secrets, API keys, or personal credentials.
-- Optional: see [NAMING_GUIDELINES.md](NAMING_GUIDELINES.md) for a voluntary naming recommendation (a `castsoftware-` prefix on file names you choose).
 
 ## Review process
 
