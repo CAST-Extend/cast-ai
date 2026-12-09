@@ -1,0 +1,8 @@
+{
+  "generic_blocklist": ["agent", "instructions", "config", "settings", "main",
+    "index", "helper", "utils", "setup", "style", "styleguide", "review",
+    "prompt", "rules", "app-resolver"],
+  "exempt": ["README.md", "SKILL.md", "USAGE.md"],
+  "platform_fixed": [".github/copilot-instructions.md", ".gemini/settings.json",
+    ".kiro/settings/mcp.json"]
+}
