@@ -1,8 +1,8 @@
-# cast-ai
+# CAST AI Toolkit
 
-Reusable AI assets for CAST product users — compatible with GitHub Copilot, Cursor, Claude Code, Gemini Code Assist, and other AI coding assistants.
+A collection of skills, prompts, and plugins that build on CAST Software's MCP capabilities (Imaging, Highlight, Gatekeeper).
 
-Each asset encodes a specific AI-assisted engineering workflow grounded in CAST Software Intelligence (Imaging, Highlight, Gatekeeper). Assets are provider-agnostic: the same workflow can be wired into different AI IDEs using the provider adapter bundled with each asset.
+Each toolkit packages an AI-assisted engineering workflow grounded in CAST Software Intelligence. Some toolkits include adapters for AI coding tools such as GitHub Copilot, Claude Code, Cursor, Gemini, and Kiro. Which tools a toolkit works with varies, and nothing here is guaranteed to work with every tool. Check each toolkit's README for what it supports.
 
 ## Repository structure
 
@@ -11,35 +11,39 @@ official/       built and maintained by CAST
 community/      contributed by the community — not maintained, reviewed, or supported by CAST
 ```
 
-### Asset layout
+### Toolkit layout
 
 ```
-<asset-name>/
+<toolkit-name>/
   README.md           standardized description (see template in .github/CONTRIBUTING.md)
-  skills/             provider-agnostic prompt definitions
+  skills/             prompt definitions
   copilot/            GitHub Copilot adapter (.github/, .vscode/)
   claude/             Claude Code adapter (.claude/)
   cursor/             Cursor adapter (.cursor/)
   gemini/             Gemini Code Assist adapter
 ```
 
-Not every asset supports every provider. Check the asset's README for the list of available adapters.
+Not every toolkit supports every provider. Check the toolkit's README for the list of available adapters.
 
-## Using an asset
+## Using a toolkit
 
-1. Browse `official/` and pick the asset that fits your use case.
+1. Browse `official/` and pick the toolkit that fits your use case.
 2. Check its README for prerequisites (CAST products, MCP config, LLM access).
 3. Copy the provider adapter folder contents into the root of your project repository.
 
-## Assets
+## Toolkits
 
-See [`official/`](official/) for assets built and maintained by CAST.
+See [`official/`](official/) for toolkits built and maintained by CAST.
 
-See [`community/`](community/) for assets contributed and maintained by the community. CAST does not review, validate, or maintain these — use at your own discretion.
+See [`community/`](community/) for toolkits contributed and maintained by the community. CAST does not review, validate, or maintain these — use at your own discretion.
 
 ## Contributing
 
 See [CONTRIBUTING.md](.github/CONTRIBUTING.md).
+
+## Questions
+
+For any question, contact m.yin@castsoftware.com.
 
 ## License
 

@@ -1,7 +1,7 @@
 # Global owners — repo config, workflows, docs
 * @cgufflet @obonsignour @raghumadhava @moonycast
 
-# Validated assets — reviewers only.
+# Official toolkits — reviewers only.
 # The validate-contributor-scope workflow blocks contributor PRs that touch this path.
 /official/ @cgufflet @obonsignour @raghumadhava @moonycast
 

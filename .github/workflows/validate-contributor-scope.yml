@@ -49,11 +49,11 @@ jobs:
               continue
             fi
 
-            # Block official/ — only reviewers may modify validated assets
+            # Block official/ — only CAST maintainers may modify official toolkits
             if [[ "$file" == "official/"* ]]; then
               echo "❌ File in protected scope: $file"
               echo "   Only CAST maintainers may modify files under official/."
-              echo "   Contribute your asset under community/ instead."
+              echo "   Contribute your toolkit under community/ instead."
               FAILED=true
               continue
             fi
