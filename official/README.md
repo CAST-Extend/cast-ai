@@ -1,31 +1,15 @@
-# Validated Assets
+# Official Toolkits
 
-Reviewed and production-ready assets. Each asset folder contains a standardized README with full description, workflow, prerequisites, and package contents.
+Built and maintained by CAST. Each toolkit folder contains a standardized README with full description, workflow, prerequisites, and package contents.
 
-## Tech debt reduction
+## Standard toolkits
 
-*(no validated assets yet)*
-
-## Risk reduction
-
-*(no validated assets yet)*
-
-## Technology upgrades
-
-*(no validated assets yet)*
-
-## App maintenance & enhancement
+These do not require the GraphRAG capability.
 
 - [Impact Analysis — CAST Imaging](impact-analysis-imaging/)
 
-## Modernization acceleration
+## GraphRAG toolkits
 
-*(no validated assets yet)*
+Everything in [`graphrag/`](graphrag/) requires the **GraphRAG capability to be configured in your CAST environment** before it will work.
 
-## Business rule extraction
-
-*(no validated assets yet)*
-
-## Other
-
-*(no validated assets yet)*
+*(no GraphRAG toolkits yet)*

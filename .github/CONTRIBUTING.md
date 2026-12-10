@@ -2,16 +2,31 @@
 
 ## How it works
 
-- `community/` — open to all contributors. Create a folder, add your asset, open a PR.
-- `official/` — reviewers move assets here after testing and validation.
+- `community/` — open to all contributors. Create a folder, add your toolkit, open a PR.
+  No review is required and none is guaranteed — contribute at your own pace,
+  and anyone adopting a community toolkit does so at their own discretion.
+- `official/` — built and maintained by CAST.
 
-## Transforming a skill into an asset
+## What we welcome
 
-If you already have a working skill — a prompt file, a SKILL.md, a Copilot prompt, or any workflow definition — you can use your AI IDE to package it as a proper asset. Paste the prompt below into your AI assistant with your skill file open.
+Any AI-assisted workflow grounded in CAST products (Imaging, Highlight, Gatekeeper)
+that helps users get more value from them — code review skills, remediation
+workflows, analysis prompts, and similar.
+
+## What we don't accept
+
+CAST does not pre-review submissions, but may remove, without notice, anything that:
+- Violates GitHub's or CAST's acceptable use policies
+- Contains malicious code, security exploits, or content intended to harm users or systems
+- Infringes third-party IP, or contains secrets/credentials
+
+## Transforming a skill into a toolkit
+
+If you already have a working skill — a prompt file, a SKILL.md, a Copilot prompt, or any workflow definition — you can use your AI IDE to package it as a proper toolkit. Paste the prompt below into your AI assistant with your skill file open.
 
 ```
 I have a skill file that implements an AI-assisted workflow using CAST products.
-Help me turn it into a cast-ai asset following the repository conventions.
+Help me turn it into a cast-ai toolkit following the repository conventions.
 
 Do the following steps:
 
@@ -30,7 +45,7 @@ Do the following steps:
    MCP server URLs and API keys must use placeholders — never hardcode credentials.
 
 3. **Write `README.md`** using this exact section order:
-   # <Asset name>
+   # <Toolkit name>
    ## Executive Summary
    ## CAST Use Case
    <!-- One of: Tech debt reduction | Risk reduction | Technology upgrades |
@@ -38,9 +53,9 @@ Do the following steps:
         Business rule extraction | Other -->
    ## Target Users
    ## Benefits
-   ## Asset Status
+   ## Status
    <!-- One of: Demonstration only | Pilot-ready | Production-tested -->
-   ## Asset Status
+   ## Status
    <!-- One of: Demonstration only | Pilot-ready | Production-tested -->
    ## Version
    <!-- Semantic version, e.g. 1.0.0 for an initial release -->
@@ -49,33 +64,37 @@ Do the following steps:
    ## Workflow
    ## Pre-requisites
    ## Limitations
-   ## Assets / Package Contents
+   ## Package Contents
 
    Derive each field from the skill content. Do not invent information —
    if a field cannot be determined from the skill, leave a <!-- TODO --> comment.
 
-4. **Name the asset folder** in lowercase, hyphen-separated, descriptive of the workflow
+4. **Name the toolkit folder** in lowercase, hyphen-separated, descriptive of the workflow
    (e.g. `oss-vuln-remediation-highlight`, `impact-analysis-imaging`).
    Do not encode the provider name in the folder name.
 
 5. **Check for secrets**: scan all generated files for hardcoded API keys, tokens,
    domain IDs, UUIDs, or URLs that look like real endpoints. Replace with placeholders.
 
-Place the result under `community/<asset-name>/` and open a PR.
+Place the result under `community/<toolkit-name>/` and open a PR.
 ```
 
 ---
 
-## Submitting an asset
+## Submitting a toolkit
 
-1. Create a folder under `community/<your-asset-name>/` (lowercase, hyphen-separated).
+1. Create a folder under `community/<your-toolkit-name>/` (lowercase, hyphen-separated).
 2. Add a `README.md` using the template below.
-3. Add your asset files (skills, provider adapters).
-4. Open a PR against `main`. CI will check that your changes stay within `community/`.
+3. Add your toolkit files (skills, provider adapters).
+4. Open a PR against `main` (not a feature branch of someone else's fork, and not `staged`).
+5. CI checks that your changes stay within `community/`. A bot also leaves one
+   (auto-updating, non-blocking) comment flagging any filenames that might
+   conflict with something an adopter already has — informational only, it
+   never blocks your PR. See [NAMING_GUIDELINES.md](NAMING_GUIDELINES.md).
 
-A reviewer will test the asset and either request changes or move it to `official/`. To revise an asset that has already been validated, see
-[Updating a validated asset](#updating-a-validated-asset).
-
+Testing end-to-end requires access to the CAST products a toolkit uses. If you
+don't have them, say so in your PR description — CAST does not test or
+validate community submissions on your behalf.
 
 ---
 
@@ -89,12 +108,12 @@ You don't need a CAST account or a `castsoftware.com` email — any GitHub accou
    git clone https://github.com/<your-user>/cast-ai.git
    cd cast-ai
    git remote add upstream https://github.com/CAST-Extend/cast-ai.git
-   git checkout -b <your-asset-name>
+   git checkout -b <your-toolkit-name>
    ```
-3. **Add your asset** under `community/<your-asset-name>/` following [Submitting an asset](#submitting-an-asset).
+3. **Add your toolkit** under `community/<your-toolkit-name>/` following [Submitting a toolkit](#submitting-a-toolkit).
 4. **Commit and push** to your fork:
    ```bash
-   git push -u origin <your-asset-name>
+   git push -u origin <your-toolkit-name>
    ```
 5. **Open a pull request** from your fork's branch to `CAST-Extend/cast-ai:main`.
 
@@ -108,27 +127,14 @@ git rebase upstream/main
 Notes:
 - For first-time contributors, a maintainer must approve the CI run before checks start — this is a standard GitHub safeguard, not a rejection.
 - The scope check fails if your PR touches anything outside `community/` (including root files such as `README.md`).
-- Testing an asset end-to-end requires access to the CAST products it uses (Highlight, Imaging, …) and their API keys. If you don't have them, say so in the PR description and a reviewer will validate it.
+- Testing a toolkit end-to-end requires access to the CAST products it uses (Highlight, Imaging, …) and their API keys. If you don't have them, say so in the PR description — CAST does not test or validate community submissions on your behalf.
 
 ---
 
-## Updating a validated asset
-
-Already-validated assets live in `official/` and cannot be edited directly — CI rejects any PR that touches `official/`. To submit a new version, route it back through validation:
-
-1. Copy the validated asset from `official/<asset-name>/` into `community/<asset-name>/`. **Keep the same folder name** — this is
-   how reviewers know it's an update, not a new asset.
-3. Make your changes. Bump the `Version` in `README.md`,  and update `Asset Status` if the maturity level changed (e.g. Pilot-ready → Production-tested)
-4. Open a PR against `main`. In the description, note that this is an update to an existing asset and summarize what changed. 
-
-A reviewer diffs your version against the current `official/<asset-name>/`, re-validates it end-to-end, and a maintainer overwrites the `official/` copy. Versioning is tracked through git history — do not encode version numbers in the folder name.
-
----
-
-## Asset README template
+## Toolkit README template
 
 ```markdown
-# <Asset name>
+# <Toolkit name>
 
 ## Executive Summary
 <!-- One paragraph: what problem this solves, how it works, who it's for. -->
@@ -144,19 +150,19 @@ A reviewer diffs your version against the current `official/<asset-name>/`, re-v
 ## Benefits
 <!-- Bullet list: what the user gains (accuracy, speed, effort reduction…) -->
 
-## Asset Status
+## Status
 <!-- One of: Demonstration only | Pilot-ready | Production-tested -->
 
 ## Version
-<!-- Semantic version, e.g. 1.2.0. Bump on each validated update:
+<!-- Semantic version, e.g. 1.2.0. Bump on each update:
      patch = fixes/docs, minor = new capability, major = breaking change.
      Optionally list recent changes:
      - 1.2.0 — added Cursor adapter
      - 1.1.0 — improved fix validation step
-     - 1.0.0 — initial validated release -->
+     - 1.0.0 — initial release -->
 
 ## Solution Description
-<!-- How the asset works technically: which CAST products are queried,
+<!-- How the toolkit works technically: which CAST products are queried,
      what the AI does with the data, how fixes or outputs are validated. -->
 
 ## Outputs Produced
@@ -167,22 +173,23 @@ A reviewer diffs your version against the current `official/<asset-name>/`, re-v
      Developer prompt → AI request → CAST data retrieval → generated fix → validation → human review -->
 
 ## Pre-requisites
-<!-- CAST products required, MCP configuration, AI IDE / LLM provider. -->
+<!-- CAST products or capabilities required (for example GraphRAG), MCP configuration,
+     and which AI tools / LLM providers this toolkit supports. -->
 
 ## Limitations
 <!-- Known gaps: manual steps required, unsupported technologies,
      dependency on scan completeness, etc. -->
 
-## Assets / Package Contents
-<!-- Table of files/folders in this asset and what each one does. -->
+## Package Contents
+<!-- Table of files/folders in this toolkit and what each one does. -->
 ```
 
-## Asset folder layout
+## Toolkit folder layout
 
 ```
-community/<asset-name>/
+community/<toolkit-name>/
   README.md
-  skills/             provider-agnostic prompts and workflow definitions
+  skills/             prompts and workflow definitions
   copilot/            GitHub Copilot adapter (drop into project root)
     .github/
     .vscode/
@@ -200,19 +207,12 @@ Provider adapters are optional — submit what you have. Other contributors can 
 
 ## Rules
 
-- Only modify files under `community/`. The CI workflow rejects PRs that touch `official/`.
-- Asset names are lowercase, hyphen-separated.
-- Workflows must be grounded in CAST data — do not rely on raw source code scanning alone.
+- Only modify files under `community/`. CI rejects PRs that touch `official/`.
+- Toolkit names are lowercase, hyphen-separated.
+- Each toolkit's `README.md` must state which AI tools it supports and any CAST capabilities it requires (for example GraphRAG).
 - Do not commit secrets, API keys, or personal credentials.
+- Optional: see [NAMING_GUIDELINES.md](NAMING_GUIDELINES.md) for a voluntary naming recommendation (a `castsoftware-` prefix on file names you choose).
 
-## Review process
+## Questions
 
-Reviewers validate that the asset:
-- Works end-to-end with the declared prerequisites
-- Follows the README template
-- Does not duplicate an existing validated asset, *unless it is submitted under
-  the same folder name as an existing asset, in which case it is treated as an
-  update and replaces that asset*
-
-
-Approved assets are moved from `community/` to `official/` by a maintainer.
+For any question, contact m.yin@castsoftware.com.
