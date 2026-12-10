@@ -57,6 +57,9 @@ jobs:
             if (!fs.existsSync('naming-comment.md')) return;
             const marker = '<!-- naming-check-bot -->';
             const body = fs.readFileSync('naming-comment.md', 'utf8');
+            // An empty or marker-less body (e.g. the script crashed) would wipe the
+            // existing comment and break marker lookup on later runs.
+            if (!body.trim() || !body.includes(marker)) return;
             const findings = parseInt(process.env.FINDINGS || '0', 10);
             const { owner, repo } = context.repo;
             const issue_number = context.payload.pull_request.number;
