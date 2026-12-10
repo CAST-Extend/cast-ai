@@ -1,0 +1,79 @@
+name: Community naming check
+
+# Advisory only: reports generic file names in community/ changes and posts one
+# PR comment. It never fails the check, never blocks the PR, and never commits
+# or pushes anything (report mode only, never --fix).
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "community/**"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  naming-check:
+    name: Naming advisory (informational)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check changed files (report mode)
+        id: check
+        continue-on-error: true
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          mapfile -t FILES < <(git diff --name-only --diff-filter=ACMR "$BASE_SHA" "$HEAD_SHA" -- community/)
+          if [ "${#FILES[@]}" -eq 0 ]; then
+            echo "<!-- naming-check-bot -->" > naming-comment.md
+            echo "<!-- findings: 0 -->" >> naming-comment.md
+            echo "findings=0" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          python3 scripts/check_naming.py "${FILES[@]}" --markdown > naming-comment.md || true
+          N=$(sed -n 's/^<!-- findings: \([0-9]*\) -->$/\1/p' naming-comment.md | head -n1)
+          echo "findings=${N:-0}" >> "$GITHUB_OUTPUT"
+          # Always visible in the run summary, even where PR comments are not allowed
+          cat naming-comment.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Post or update the PR comment
+        if: always()
+        continue-on-error: true
+        uses: actions/github-script@v7
+        env:
+          FINDINGS: ${{ steps.check.outputs.findings }}
+        with:
+          script: |
+            const fs = require('fs');
+            if (!fs.existsSync('naming-comment.md')) return;
+            const marker = '<!-- naming-check-bot -->';
+            const body = fs.readFileSync('naming-comment.md', 'utf8');
+            // An empty or marker-less body (e.g. the script crashed) would wipe the
+            // existing comment and break marker lookup on later runs.
+            if (!body.trim() || !body.includes(marker)) return;
+            const findings = parseInt(process.env.FINDINGS || '0', 10);
+            const { owner, repo } = context.repo;
+            const issue_number = context.payload.pull_request.number;
+
+            const comments = await github.paginate(github.rest.issues.listComments,
+              { owner, repo, issue_number, per_page: 100 });
+            const existing = comments.find(c => c.body && c.body.includes(marker));
+
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            } else if (findings > 0) {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
+
+      - name: Always succeed
+        if: always()
+        run: exit 0
