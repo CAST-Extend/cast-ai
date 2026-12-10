@@ -6,7 +6,7 @@ on:
 
 jobs:
   validate-scope:
-    name: Check changed files are within contributor scope
+    name: Check changed files are within contributor folder
     runs-on: ubuntu-latest
     permissions:
       contents: read
