@@ -4,4 +4,4 @@ globs:
 alwaysApply: false
 ---
 
-Follow the workflow defined in [skills/impact-analysis.md](../../../skills/impact-analysis.md).
+Follow the workflow defined in [skills/impact-analysis.md](../../skills/impact-analysis.md).
