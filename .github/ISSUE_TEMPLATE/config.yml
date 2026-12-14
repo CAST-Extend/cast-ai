@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Have a question, not a bug?
+    url: https://github.com/CAST-Extend/cast-ai/discussions/categories/q-a
+    about: Use Discussions — faster, and keeps bug reports focused on actual bugs.
+  - name: Issue with CAST Imaging or Highlight itself (not this repo)
+    url: https://help.castsoftware.com/hc/en-us/requests/new
+    about: This repo only covers skills/prompts. For the product itself, existing customers should use their usual CAST support channel.
