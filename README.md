@@ -1,7 +1,9 @@
 # CAST AI Skills
 
-A collection of skills, prompts, and plugins that build on CAST Software's MCP
-capabilities (Imaging, Highlight, Gatekeeper).
+A collection of skills and plugins built on CAST Software's AI capabilities —
+official skills built by CAST, alongside skills contributed by the community.
+Each skill queries live data from your CAST environment — not just the code
+in front of it — to do its work.
 
 > **New here?** Browse **[`official/`](official/)** for skills built and
 > maintained by CAST, or **[`community/`](community/)** for skills shared by
@@ -11,9 +13,6 @@ capabilities (Imaging, Highlight, Gatekeeper).
 Looking for something simpler — just copy-paste, no setup? See
 [CAST AI Prompts](https://cast-extend.github.io/cast-prompt-library/).
 
-Each skill packages an AI-assisted engineering workflow grounded in CAST
-Software Intelligence.
-
 ## Repository structure
 
 See [`official/`](official/) for skills built and maintained by CAST.
@@ -22,20 +21,19 @@ See [`community/`](community/) for skills contributed by the community.
 Not reviewed or maintained by CAST — use at your own discretion. Have one to
 share? [Contribute it](.github/CONTRIBUTING.md).
 
-Looking for something simpler? See [CAST AI Prompts](https://cast-extend.github.io/cast-prompt-library/).
-
 ### Skill layout
 
-```
-<skill-name>/
-  README.md     standardized description (see template in .github/CONTRIBUTING.md)
-  skills/       prompt definitions
-  .claude/      Claude Code adapter
-  .github/      GitHub Copilot adapter
-  .cursor/      Cursor adapter
-  .gemini/      Gemini Code Assist adapter
-  .kiro/        Kiro adapter
-```
+Every skill folder (`<skill-name>/`) follows this layout:
+
+| Path | Contains |
+|---|---|
+| `README.md` | Standardized description (see template in `.github/CONTRIBUTING.md`) |
+| `skills/` | Prompt definitions |
+| `.claude/` | Claude Code adapter |
+| `.github/` | GitHub Copilot adapter |
+| `.cursor/` | Cursor adapter |
+| `.gemini/` | Gemini Code Assist adapter |
+| `.kiro/` | Kiro adapter |
 
 Not every skill supports every provider — check the skill's README for its
 available adapters.
@@ -64,20 +62,19 @@ There's more than one way to use a skill — pick whichever fits how you work.
 
    For example, using Claude Code:
 
-   ```
-   Before (your project):          After (your project):
-   my-project/                     my-project/
-   ├── src/                        ├── src/
-   └── package.json                ├── package.json
-                                    ├── .claude/
-                                    │   ├── commands/
-                                    │   │   └── impact-analysis.md
-                                    │   └── skills/
-                                    │       └── impact-analysis/
-                                    │           └── SKILL.md
-                                    └── skills/
-                                        └── impact-analysis.md
-   ```
+   | Before (your project) | After (your project) |
+   |---|---|
+   | `my-project/` | `my-project/` |
+   | `├── src/` | `├── src/` |
+   | `└── package.json` | `├── package.json` |
+   | | `├── .claude/` |
+   | | `│   ├── commands/` |
+   | | `│   │   └── impact-analysis.md` |
+   | | `│   └── skills/` |
+   | | `│       └── impact-analysis/` |
+   | | `│           └── SKILL.md` |
+   | | `└── skills/` |
+   | | `    └── impact-analysis.md` |
 4. Use it in your tool as you normally would — check the skill's own README
    if it needs a specific trigger phrase or command.
 
