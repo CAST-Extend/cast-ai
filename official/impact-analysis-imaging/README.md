@@ -54,11 +54,20 @@ Developer prompt → object + application resolution → 8-step MCP query chain 
 
 ## Package Contents
 
+Each tool's adapter is self-contained — it carries the full workflow
+directly, with nothing outside its own folder to fetch. Copying just one
+of these folders into your project (or pointing an install prompt at this
+skill's folder) is a complete install for that tool.
+
 | Path | Description |
 |------|-------------|
-| `skills/impact-analysis.md` | Core workflow — provider-agnostic, all providers reference this |
-| `.claude/` | Claude Code adapter — copy contents into your project root |
-| `.github/` | GitHub Copilot adapter — copy contents into your project root |
-| `.cursor/` | Cursor adapter — copy contents into your project root |
-| `.gemini/` | Gemini Code Assist adapter — copy contents into your project root |
-| `.kiro/` | Kiro adapter — copy contents into your project root |
+| `skills/impact-analysis.md` | Canonical copy of the workflow — for reading, editing, or pasting directly into any chat with CAST Imaging MCP access |
+| `.claude/` | Claude Code adapter — self-contained, copy into your project root |
+| `.github/` | GitHub Copilot adapter — self-contained, copy into your project root |
+| `.cursor/` | Cursor adapter — self-contained, copy into your project root |
+| `.gemini/` | Gemini Code Assist adapter — self-contained, copy into your project root |
+| `.kiro/` | Kiro adapter — self-contained, copy into your project root |
+
+Each adapter's own copy of the workflow is kept in sync with
+`skills/impact-analysis.md` by hand — there's no shared generator for this
+skill, so update all six copies together when the workflow changes.
