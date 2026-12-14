@@ -1,41 +1,104 @@
-# CAST AI Toolkit
+# CAST AI Skills
 
-A collection of skills, prompts, and plugins that build on CAST Software's MCP capabilities (Imaging, Highlight, Gatekeeper).
+A collection of skills, prompts, and plugins that build on CAST Software's MCP
+capabilities (Imaging, Highlight, Gatekeeper).
 
-Each toolkit packages an AI-assisted engineering workflow grounded in CAST Software Intelligence. Some toolkits include adapters for AI coding tools such as GitHub Copilot, Claude Code, Cursor, Gemini, and Kiro. Which tools a toolkit works with varies, and nothing here is guaranteed to work with every tool. Check each toolkit's README for what it supports.
+> **New here?** Browse **[`official/`](official/)** for skills built and
+> maintained by CAST, or **[`community/`](community/)** for skills shared by
+> the community — pick what fits your use case. Built something of your own?
+> [Contributions are welcome](.github/CONTRIBUTING.md).
+
+Looking for something simpler — just copy-paste, no setup? See
+[CAST AI Prompts](https://cast-extend.github.io/cast-prompt-library/).
+
+Each skill packages an AI-assisted engineering workflow grounded in CAST
+Software Intelligence.
 
 ## Repository structure
 
+See [`official/`](official/) for skills built and maintained by CAST.
+
+See [`community/`](community/) for skills contributed by the community.
+Not reviewed or maintained by CAST — use at your own discretion. Have one to
+share? [Contribute it](.github/CONTRIBUTING.md).
+
+Looking for something simpler? See [CAST AI Prompts](https://cast-extend.github.io/cast-prompt-library/).
+
+### Skill layout
+
 ```
-official/       built and maintained by CAST
-community/      contributed by the community — not maintained, reviewed, or supported by CAST
+<skill-name>/
+  README.md     standardized description (see template in .github/CONTRIBUTING.md)
+  skills/       prompt definitions
+  .claude/      Claude Code adapter
+  .github/      GitHub Copilot adapter
+  .cursor/      Cursor adapter
+  .gemini/      Gemini Code Assist adapter
+  .kiro/        Kiro adapter
 ```
 
-### Toolkit layout
+Not every skill supports every provider — check the skill's README for its
+available adapters.
 
-```
-<toolkit-name>/
-  README.md           standardized description (see template in .github/CONTRIBUTING.md)
-  skills/             prompt definitions
-  copilot/            GitHub Copilot adapter (.github/, .vscode/)
-  claude/             Claude Code adapter (.claude/)
-  cursor/             Cursor adapter (.cursor/)
-  gemini/             Gemini Code Assist adapter
-```
+## Using a skill
 
-Not every toolkit supports every provider. Check the toolkit's README for the list of available adapters.
+There's more than one way to use a skill — pick whichever fits how you work.
 
-## Using a toolkit
+**Wire it into your project (recommended for regular use)**
+1. Clone this repo (or download it as a ZIP) — anywhere on your machine, it
+   doesn't need to sit near your own project.
+2. Browse [`official/`](official/) for the skill that fits your use case,
+   and check its README for prerequisites.
+3. Copy your tool's folder, plus the skill's `skills/` folder, into your
+   own project's root (merge — don't replace — if you already have one):
 
-1. Browse `official/` and pick the toolkit that fits your use case.
-2. Check its README for prerequisites (CAST products, MCP config, LLM access).
-3. Copy the provider adapter folder contents into the root of your project repository.
+   | Your tool            | Also copy this folder |
+   |-----------------------|-------------------------|
+   | Claude Code           | `.claude/`              |
+   | GitHub Copilot        | `.github/`              |
+   | Cursor                | `.cursor/`              |
+   | Gemini Code Assist    | `.gemini/`              |
+   | Kiro                  | `.kiro/`                |
 
-## Toolkits
+   (`skills/` is copied alongside whichever one you pick.)
 
-See [`official/`](official/) for toolkits built and maintained by CAST.
+   For example, using Claude Code:
 
-See [`community/`](community/) for toolkits contributed and maintained by the community. CAST does not review, validate, or maintain these — use at your own discretion.
+   ```
+   Before (your project):          After (your project):
+   my-project/                     my-project/
+   ├── src/                        ├── src/
+   └── package.json                ├── package.json
+                                    ├── .claude/
+                                    │   ├── commands/
+                                    │   │   └── impact-analysis.md
+                                    │   └── skills/
+                                    │       └── impact-analysis/
+                                    │           └── SKILL.md
+                                    └── skills/
+                                        └── impact-analysis.md
+   ```
+4. Use it in your tool as you normally would — check the skill's own README
+   if it needs a specific trigger phrase or command.
+
+**Already in an AI coding assistant?** Paste this page's link — or a specific
+skill's link — into your chat and ask it what's here, or to run a skill
+directly. No cloning needed. This depends on your assistant being able to
+browse links live, so results may vary — here's an example to try:
+
+> Here's a repo of CAST AI skills: https://github.com/CAST-Extend/cast-ai/tree/main.
+> What's available, and can you use the Impact Analysis skill to check what
+> breaks if I change `<object_name>` in `<application>`?
+
+If your assistant can't fetch the link, use "Wire it into your project"
+above, or paste the skill's raw prompt directly (below).
+
+**No IDE handy?** Open a skill's `skills/<name>.md` file and paste it into
+any chat with CAST Imaging MCP access.
+
+Working on something more experimental — hosted agents, multi-step
+workflows? CAST AI Lab is our gated R&D preview. Reach out to
+m.yin@castsoftware.com for early access.
 
 ## Contributing
 
