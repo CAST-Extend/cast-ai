@@ -25,21 +25,24 @@ There are two ways to actually do this:
 
 ### The easy way: GitHub's web editor
 
-No git, no terminal — just your browser.
+1. Open the [`community/`](../community/) folder on GitHub. Click **Add file → Create new file**.
+2. For the file name, type `<your-skill-name>/README.md` (the `/` creates the
+   folder). Paste in the [README template](#skill-readme-template).
+3. Scroll down, choose **Commit directly to a new branch**, then click
+   **Propose changes**. GitHub opens a pull request for you.
+4. Add one more file the same way: `<your-skill-name>/skills/<your-skill-name>.md`,
+   with your actual prompt. Commit it to the *same* branch, so both land in
+   one pull request.
+5. Open the pull request GitHub just created.
 
-1. Open the [`community/`](../community/) folder on GitHub and click **Add file → Create new file**.
-2. Type `<your-skill-name>/README.md` as the file name (the `/` creates the folder) and paste in the [README template](#skill-readme-template).
-3. Scroll down, choose **Commit directly to a new branch**, then **Propose changes**. GitHub forks the repo to your account and opens the PR for you.
-4. Repeat to add `<your-skill-name>/skills/<your-skill-name>.md` with your actual prompt — commit it to the *same* branch so both land in one PR.
-5. Open the PR GitHub offers you.
+Best for a simple submission — a skill file or two, no adapters. You can add
+adapter folders (`.claude/`, `.github/`, etc.) this way too, just one file
+at a time.
 
-This is the recommended path for a straightforward submission — a skill
-file or two, no adapters. Adding an adapter folder (`.claude/`, `.github/`,
-etc.) this way works too, just one file at a time.
+### For local testing or multiple files: working from a fork
 
-### For richer submissions: working from a fork
-
-If you're adding several adapters, or you'd rather work locally:
+If you want to test your skill before submitting, or you're adding several
+files at once:
 
 1. **Fork** the repository: click **Fork** on [github.com/CAST-Extend/cast-ai](https://github.com/CAST-Extend/cast-ai).
 2. **Clone your fork, add the upstream remote, and branch from the latest `main`:**
@@ -75,12 +78,6 @@ Notes:
 We recommend including adapters for the AI tools your skill works with — it's
 what lets someone adopt it without extra setup. It's not required: submit
 what you have, and other contributors can add adapters later.
-
-## What we welcome
-
-Any AI-assisted workflow grounded in CAST products (Imaging, Highlight, Gatekeeper)
-that helps users get more value from them — code review skills, remediation
-workflows, analysis prompts, and similar.
 
 ## Suggested layout for a new skill (optional)
 

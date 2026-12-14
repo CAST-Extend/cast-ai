@@ -1,11 +1,12 @@
 # Official Skills
 
 Built and maintained by CAST. Each skill folder contains a standardized README
-with full description, workflow, prerequisites, and package contents. New to
-skills? See the root README's [Using a skill](../README.md#using-a-skill)
+with its prerequisites and package contents.
+
+New to skills? See the root README's [Using a skill](../README.md#using-a-skill)
 section for the different ways to get started.
 
-## Standard skills
+## CAST MCP skills
 
 These do not require the GraphRAG capability.
 
