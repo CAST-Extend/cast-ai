@@ -39,7 +39,7 @@ jobs:
             echo "findings=0" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          python3 scripts/check_naming.py "${FILES[@]}" --markdown > naming-comment.md || true
+          python3 .github/scripts/check_naming.py "${FILES[@]}" --markdown > naming-comment.md || true
           N=$(sed -n 's/^<!-- findings: \([0-9]*\) -->$/\1/p' naming-comment.md | head -n1)
           echo "findings=${N:-0}" >> "$GITHUB_OUTPUT"
           # Always visible in the run summary, even where PR comments are not allowed

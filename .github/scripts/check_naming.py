@@ -7,9 +7,9 @@ silently overwrite a file an adopter already has when they copy a skill into
 their own project, and suggests a "castsoftware-" prefix.
 
 Usage:
-    python3 scripts/check_naming.py <path> [<path> ...]            report only
-    python3 scripts/check_naming.py <path> [<path> ...] --fix      rename + notices
-    python3 scripts/check_naming.py <path> ... --markdown          PR-comment text
+    python3 .github/scripts/check_naming.py <path> [<path> ...]            report only
+    python3 .github/scripts/check_naming.py <path> [<path> ...] --fix      rename + notices
+    python3 .github/scripts/check_naming.py <path> ... --markdown          PR-comment text
 
 Standard library only; runs on Windows, macOS and Linux. Patterns are read
 from .github/naming-check-patterns.json (shared with the CI workflow).
@@ -30,7 +30,7 @@ MERGE_NOTICE = (
 )
 GUIDE = ".github/NAMING_GUIDELINES.md"
 DEFAULT_PATTERNS = os.path.join(
-    os.path.dirname(os.path.abspath(__file__)), "..", ".github", "naming-check-patterns.json"
+    os.path.dirname(os.path.abspath(__file__)), "..", "naming-check-patterns.json"
 )
 
 
@@ -117,7 +117,7 @@ def format_text(total, renames, fixed_hits):
         out += ["", "Fixed by the AI tool, so do not rename - merge, don't overwrite:"]
         out += ["  %s" % p for p in fixed_hits]
     out += ["", "See %s. To apply the renames automatically, run:" % GUIDE,
-            "  python3 scripts/check_naming.py <path> --fix"]
+            "  python3 .github/scripts/check_naming.py <path> --fix"]
     return "\n".join(out)
 
 
@@ -145,7 +145,7 @@ def format_markdown(total, renames, fixed_hits):
         out.append("Add a one-line note to the file saying it is from a CAST community "
                    "skill and should be merged, not overwritten (see the guide).")
     out += ["", "To apply the renames automatically, run "
-            "`python3 scripts/check_naming.py <path-to-your-skill> --fix`. "
+            "`python3 .github/scripts/check_naming.py <path-to-your-skill> --fix`. "
             "More details in [NAMING_GUIDELINES.md]"
             "(https://github.com/CAST-Extend/cast-ai/blob/main/%s)." % GUIDE]
     return "\n".join(out)
