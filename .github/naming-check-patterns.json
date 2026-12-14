@@ -4,5 +4,5 @@
     "prompt", "rules", "app-resolver"],
   "exempt": ["README.md", "SKILL.md", "USAGE.md"],
   "platform_fixed": [".github/copilot-instructions.md", ".gemini/settings.json",
-    ".kiro/settings/mcp.json"]
+    ".gemini/styleguide.md", ".kiro/settings/mcp.json"]
 }

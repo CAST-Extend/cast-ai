@@ -19,13 +19,17 @@ Application developer, Architect, Tech lead
 - Prioritized test plan generated automatically alongside the report
 - Optional writeback: impacted objects tagged in CAST Imaging for visual blast radius exploration
 
-## Asset Status
+## Status
 
 Pilot-ready
 
+## Version
+
+1.0.0
+
 ## Solution Description
 
-The asset queries CAST Imaging via MCP across 8 steps (parallelized where independent): MCP health check → object resolution → internal structure → inward/outward callers → transaction impact → data flow impact → cross-application dependencies. A weighted risk score (coupling + transaction criticality + data flow + cross-app penalty) classifies the change as LOW / MEDIUM / HIGH / CRITICAL.
+The skill queries CAST Imaging via MCP across 8 steps (parallelized where independent): MCP health check → object resolution → internal structure → inward/outward callers → transaction impact → data flow impact → cross-application dependencies. A weighted risk score (coupling + transaction criticality + data flow + cross-app penalty) classifies the change as LOW / MEDIUM / HIGH / CRITICAL.
 
 ## Outputs Produced
 
@@ -48,13 +52,13 @@ Developer prompt → object + application resolution → 8-step MCP query chain 
 - Cross-application impact is reported at application level only, not per object
 - Writeback of more than 50 objects requires explicit user confirmation
 
-## Assets / Package Contents
+## Package Contents
 
 | Path | Description |
 |------|-------------|
 | `skills/impact-analysis.md` | Core workflow — provider-agnostic, all providers reference this |
-| `claude/` | Claude Code adapter — copy contents into your project root |
-| `copilot/` | GitHub Copilot adapter — copy contents into your project root |
-| `cursor/` | Cursor adapter — copy contents into your project root |
-| `gemini/` | Gemini Code Assist adapter — copy contents into your project root |
-| `kiro/` | Amazon Kiro adapter — copy contents into your project root |
+| `.claude/` | Claude Code adapter — copy contents into your project root |
+| `.github/` | GitHub Copilot adapter — copy contents into your project root |
+| `.cursor/` | Cursor adapter — copy contents into your project root |
+| `.gemini/` | Gemini Code Assist adapter — copy contents into your project root |
+| `.kiro/` | Kiro adapter — copy contents into your project root |
