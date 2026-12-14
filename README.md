@@ -21,36 +21,47 @@ See [`community/`](community/) for skills contributed by the community.
 Not reviewed or maintained by CAST — use at your own discretion. Have one to
 share? [Contribute it](.github/CONTRIBUTING.md).
 
-### Skill layout
-
-Every skill folder (`<skill-name>/`) follows this layout:
-
-| Path | Contains |
-|---|---|
-| `README.md` | Standardized description (see template in `.github/CONTRIBUTING.md`) |
-| `skills/` | Prompt definitions |
-| `.claude/` | Claude Code adapter |
-| `.github/` | GitHub Copilot adapter |
-| `.cursor/` | Cursor adapter |
-| `.gemini/` | Gemini Code Assist adapter |
-| `.kiro/` | Kiro adapter |
-
-Not every skill supports every provider — check the skill's README for its
-available adapters.
-
 ## Using a skill
 
-There's more than one way to use a skill — pick whichever fits how you work.
+### Option 1: Using an AI prompt to install (recommended)
 
-**Wire it into your project (recommended for regular use)**
+The fastest way to get a skill working — no cloning, no copying folders by
+hand.
+
+**Before you start:** connect the CAST Imaging MCP server to your AI tool
+under the name `imaging` ([setup guide](https://doc.castsoftware.com/mcp-server/windows/)),
+and make sure your application has been scanned.
+
+**Install.** Open your project and paste this into your AI tool's agent
+chat:
+
+```
+Install the CAST impact-analysis skill for this tool from https://github.com/CAST-Extend/cast-ai (folder official/impact-analysis-imaging). Don't overwrite existing files or settings without asking.
+```
+
+**Use.** Start a new chat and ask:
+
+```
+What breaks if I change <object name> in <application name>?
+```
+
+This depends on your assistant being able to browse the link live and
+write files into your project — if it can't, use "Manually wire it into
+your project" below instead. Each official skill's own adapter folder
+(`.claude/`, `.cursor/`, `.github/`, `.gemini/`, `.kiro/`) is self-contained,
+so there's nothing else for the assistant to fetch beyond the one folder
+matching your tool.
+
+### Option 2: Manually wire it into your project
+
 1. Clone this repo (or download it as a ZIP) — anywhere on your machine, it
    doesn't need to sit near your own project.
 2. Browse [`official/`](official/) for the skill that fits your use case,
    and check its README for prerequisites.
-3. Copy your tool's folder, plus the skill's `skills/` folder, into your
-   own project's root (merge — don't replace — if you already have one):
+3. Copy your tool's folder into your own project's root (merge — don't
+   replace — if you already have one):
 
-   | Your tool            | Also copy this folder |
+   | Your tool            | Copy this folder |
    |-----------------------|-------------------------|
    | Claude Code           | `.claude/`              |
    | GitHub Copilot        | `.github/`              |
@@ -58,44 +69,63 @@ There's more than one way to use a skill — pick whichever fits how you work.
    | Gemini Code Assist    | `.gemini/`              |
    | Kiro                  | `.kiro/`                |
 
-   (`skills/` is copied alongside whichever one you pick.)
-
-   For example, using Claude Code:
+   For example, using Claude Code, if your project already has one skill
+   installed and you're adding a second (merge, not replace):
 
    | Before (your project) | After (your project) |
    |---|---|
    | `my-project/` | `my-project/` |
    | `├── src/` | `├── src/` |
-   | `└── package.json` | `├── package.json` |
-   | | `├── .claude/` |
-   | | `│   ├── commands/` |
-   | | `│   │   └── impact-analysis.md` |
-   | | `│   └── skills/` |
-   | | `│       └── impact-analysis/` |
-   | | `│           └── SKILL.md` |
-   | | `└── skills/` |
-   | | `    └── impact-analysis.md` |
+   | `├── package.json` | `├── package.json` |
+   | `└── .claude/` | `└── .claude/` |
+   | `    ├── commands/` | `    ├── commands/` |
+   | `    │   └── some-other-skill.md` | `    │   ├── some-other-skill.md` |
+   | `    └── skills/` | `    │   └── impact-analysis.md` |
+   | `        └── some-other-skill/` | `    └── skills/` |
+   | `            └── SKILL.md` | `        ├── some-other-skill/` |
+   | | `        │   └── SKILL.md` |
+   | | `        └── impact-analysis/` |
+   | | `            └── SKILL.md` |
+
+   Only the two new `impact-analysis` files are added — everything already
+   there (`some-other-skill`, and anything else in `.claude/`) stays as-is.
+
+   Each adapter is self-contained, so this also works at the user/global
+   level — see [this guide](.github/folder-structure-mapping.md) for
+   exactly where each tool's folder goes, at either level.
 4. Use it in your tool as you normally would — check the skill's own README
    if it needs a specific trigger phrase or command.
 
-**Already in an AI coding assistant?** Paste this page's link — or a specific
-skill's link — into your chat and ask it what's here, or to run a skill
-directly. No cloning needed. This depends on your assistant being able to
-browse links live, so results may vary — here's an example to try:
+### Option 3: No IDE handy? Copy and paste directly
 
-> Here's a repo of CAST AI skills: https://github.com/CAST-Extend/cast-ai/tree/main.
-> What's available, and can you use the Impact Analysis skill to check what
-> breaks if I change `<object_name>` in `<application>`?
-
-If your assistant can't fetch the link, use "Wire it into your project"
-above, or paste the skill's raw prompt directly (below).
-
-**No IDE handy?** Open a skill's `skills/<name>.md` file and paste it into
-any chat with CAST Imaging MCP access.
+Open a skill's `skills/<name>.md` file and paste it directly into any chat
+with CAST Imaging MCP access.
 
 Working on something more experimental — hosted agents, multi-step
 workflows? CAST AI Lab is our gated R&D preview. Reach out to
 m.yin@castsoftware.com for early access.
+
+## Skill layout
+
+Every skill folder (`<skill-name>/`) follows this layout:
+
+| Path | Contains |
+|---|---|
+| `README.md` | Standardized description (see template in `.github/CONTRIBUTING.md`) |
+| `skills/` | Canonical copy of the workflow, for reading or pasting directly |
+| `.claude/` | Claude Code adapter |
+| `.github/` | GitHub Copilot adapter |
+| `.cursor/` | Cursor adapter |
+| `.gemini/` | Gemini Code Assist adapter |
+| `.kiro/` | Kiro adapter |
+
+Not every skill supports every provider — check the skill's README for its
+available adapters. Where a skill's adapters are self-contained (check its
+README's "Package Contents"), each tool folder works on its own — the
+`skills/` folder is a readable reference copy, not something you also need
+to copy alongside it. For where each of these folders maps to on your own
+machine — project-level or global — see
+[`.github/folder-structure-mapping.md`](.github/folder-structure-mapping.md).
 
 ## Contributing
 
