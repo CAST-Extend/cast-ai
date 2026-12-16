@@ -1,0 +1,18 @@
+# Changelog
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this plugin uses [Semantic Versioning](https://semver.org/).
+
+## [1.0.0] - 2026-12-15
+
+### Added
+
+- Claude Code plugin: install with `/plugin install impact-analysis-imaging`.
+
+### Changed
+
+- The skill is now one file, `skills/impact-analysis/SKILL.md`. To use it without the plugin, copy the `skills/impact-analysis/` folder.
+
+### Removed
+
+- The `.claude/`, `.cursor/`, `.gemini/`, `.kiro/` and `.github/` tool folders.

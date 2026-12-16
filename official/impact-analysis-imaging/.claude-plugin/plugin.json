@@ -1,0 +1,19 @@
+{
+  "name": "impact-analysis-imaging",
+  "version": "1.0.0",
+  "description": "Risk-scored blast radius reports for any code object in a CAST Imaging application: callers, callees, transactions, data flows, and cross-application dependencies, with a prioritized test plan.",
+  "author": {
+    "name": "CAST",
+    "url": "https://www.castsoftware.com"
+  },
+  "homepage": "https://github.com/CAST-Extend/cast-ai-skills/tree/main/official/impact-analysis-imaging",
+  "repository": "https://github.com/CAST-Extend/cast-ai-skills",
+  "license": "MIT",
+  "keywords": [
+    "cast",
+    "cast-imaging",
+    "impact-analysis",
+    "blast-radius",
+    "mcp"
+  ]
+}

@@ -43,7 +43,7 @@ Developer prompt → object + application resolution → 8-step MCP query chain 
 ## Pre-requisites
 
 - CAST Imaging instance with MCP server enabled
-- AI IDE / coding assistant with MCP support (Claude Code, GitHub Copilot, Cursor, Gemini Code Assist…)
+- AI coding assistant with MCP and Agent Skills support (Claude Code, GitHub Copilot, Cursor, Gemini CLI, Kiro)
 - MCP server registered as `imaging` in your IDE settings (see [CAST MCP setup guide](https://doc.castsoftware.com/mcp-server/windows/))
 
 ## Limitations
@@ -56,9 +56,51 @@ Developer prompt → object + application resolution → 8-step MCP query chain 
 
 | Path | Description |
 |------|-------------|
-| `skills/impact-analysis.md` | Core workflow — provider-agnostic, all providers reference this |
-| `.claude/` | Claude Code adapter — copy contents into your project root |
-| `.github/` | GitHub Copilot adapter — copy contents into your project root |
-| `.cursor/` | Cursor adapter — copy contents into your project root |
-| `.gemini/` | Gemini Code Assist adapter — copy contents into your project root |
-| `.kiro/` | Kiro adapter — copy contents into your project root |
+| `skills/impact-analysis/SKILL.md` | The skill — the full workflow |
+| `.claude-plugin/` | Claude Code plugin and marketplace manifests |
+| `CHANGELOG.md` | Plugin release history |
+| `LICENSE` | MIT license |
+
+## Install as a Claude Code plugin
+
+**Install** — inside Claude Code:
+
+```
+/plugin marketplace add https://raw.githubusercontent.com/CAST-Extend/cast-ai-skills/main/official/impact-analysis-imaging/.claude-plugin/marketplace.json
+/plugin install impact-analysis-imaging
+```
+
+Or from a terminal (Claude Code 2.1.292+):
+
+```bash
+claude plugin install impact-analysis-imaging --marketplace https://raw.githubusercontent.com/CAST-Extend/cast-ai-skills/main/official/impact-analysis-imaging/.claude-plugin/marketplace.json
+```
+
+**Use** — ask a question, or run the skill directly:
+
+```
+What breaks if I change OrderService in MyApp?
+/impact-analysis-imaging:impact-analysis MyApp OrderService
+```
+
+**Update**
+
+```
+/plugin marketplace update impact-analysis-imaging
+```
+
+To update automatically: `/plugin` → **Marketplaces** → `impact-analysis-imaging` → enable auto-update.
+
+**Uninstall**
+
+```
+/plugin uninstall impact-analysis-imaging
+/plugin marketplace remove impact-analysis-imaging
+```
+
+**Without the plugin** — copy `skills/impact-analysis/` into `.claude/skills/` in your project (or `~/.claude/skills/`). For other AI tools, see [Manually wire it into your project](../../README.md#option-2-manually-wire-it-into-your-project).
+
+**Troubleshooting**
+
+- *"CAST Imaging MCP server is not configured"* — no MCP server named `imaging` is registered. Add it and restart Claude Code.
+- Use either the plugin or a copied `impact-analysis` skill folder, not both — otherwise two copies of the same skill are loaded.

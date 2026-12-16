@@ -213,7 +213,7 @@ community/<skill-name>/
   .kiro/        Kiro adapter
 ```
 
-Each adapter sits directly alongside `skills/` — same layout as `official/`.
+Each adapter sits directly alongside `skills/`.
 Provider adapters are optional — submit what you have. Other contributors can add adapters later.
 
 ## Recommended
