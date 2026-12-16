@@ -1,0 +1,58 @@
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to request a skill or prompt! The
+        more detail you give here, the easier it is for someone to pick
+        this up and build it.
+  - type: textarea
+    id: use-case
+    attributes:
+      label: What are you trying to do?
+      description: Describe the use case or problem you're trying to solve.
+      placeholder: >-
+        e.g. I need to check a codebase for hardcoded credentials before
+        a customer audit.
+    validations:
+      required: true
+  - type: dropdown
+    id: product-context
+    attributes:
+      label: Product context
+      options:
+        - CAST Imaging
+        - CAST Highlight
+        - Both / not sure
+    validations:
+      required: true
+  - type: textarea
+    id: blocker
+    attributes:
+      label: What's blocking you today?
+      description: >-
+        Is there no skill for this yet, does an existing one not quite
+        fit, or do you not have the prompt-engineering know-how to build
+        it yourself?
+    validations:
+      required: true
+  - type: dropdown
+    id: urgency
+    attributes:
+      label: Urgency
+      options:
+        - A customer is actively waiting on this
+        - Would be useful soon, not blocking anyone right now
+        - Just an idea for later
+    validations:
+      required: false
+  - type: dropdown
+    id: willing-to-help
+    attributes:
+      label: Would you be willing to help build or test this?
+      options:
+        - "Yes"
+        - "No, just need it solved"
+        - Maybe — tag me and I'll see
+    validations:
+      required: false
