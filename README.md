@@ -36,7 +36,7 @@ and make sure your application has been scanned.
 chat:
 
 ```
-Install the CAST impact-analysis skill for this tool from https://github.com/CAST-Extend/cast-ai (folder official/impact-analysis-imaging). Don't overwrite existing files or settings without asking.
+Install the CAST impact-analysis skill for this tool from https://github.com/CAST-Extend/cast-ai-skills (folder official/impact-analysis-imaging). Don't overwrite existing files or settings without asking.
 ```
 
 **Use.** Start a new chat and ask:
@@ -130,6 +130,11 @@ machine — project-level or global — see
 ## Contributing
 
 See [CONTRIBUTING.md](.github/CONTRIBUTING.md).
+
+## Questions or want a skill that doesn't exist yet?
+
+Check [Discussions](../../discussions) — ask a question, or post what
+you're trying to do and see if someone's solved it or wants to pick it up.
 
 ## Questions
 

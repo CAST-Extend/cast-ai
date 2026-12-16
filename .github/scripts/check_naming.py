@@ -147,7 +147,7 @@ def format_markdown(total, renames, fixed_hits):
     out += ["", "To apply the renames automatically, run "
             "`python3 .github/scripts/check_naming.py <path-to-your-skill> --fix`. "
             "More details in [NAMING_GUIDELINES.md]"
-            "(https://github.com/CAST-Extend/cast-ai/blob/main/%s)." % GUIDE]
+            "(https://github.com/CAST-Extend/cast-ai-skills/blob/main/%s)." % GUIDE]
     return "\n".join(out)
 
 

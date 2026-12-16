@@ -44,12 +44,12 @@ at a time.
 If you want to test your skill before submitting, or you're adding several
 files at once:
 
-1. **Fork** the repository: click **Fork** on [github.com/CAST-Extend/cast-ai](https://github.com/CAST-Extend/cast-ai).
+1. **Fork** the repository: click **Fork** on [github.com/CAST-Extend/cast-ai-skills](https://github.com/CAST-Extend/cast-ai-skills).
 2. **Clone your fork, add the upstream remote, and branch from the latest `main`:**
    ```bash
-   git clone https://github.com/<your-user>/cast-ai.git
-   cd cast-ai
-   git remote add upstream https://github.com/CAST-Extend/cast-ai.git
+   git clone https://github.com/<your-user>/cast-ai-skills.git
+   cd cast-ai-skills
+   git remote add upstream https://github.com/CAST-Extend/cast-ai-skills.git
    git fetch upstream
    git checkout -b <your-skill-name> upstream/main
    ```
@@ -60,7 +60,7 @@ files at once:
    git commit -m "Add <your-skill-name> skill"
    git push -u origin <your-skill-name>
    ```
-5. **Open a pull request** from your fork's branch to `CAST-Extend/cast-ai:main`.
+5. **Open a pull request** from your fork's branch to `CAST-Extend/cast-ai-skills:main`.
 
 If `main` has moved since you branched and you'd like to catch up before
 (or after) opening the PR:
