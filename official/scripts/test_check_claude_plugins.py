@@ -146,6 +146,16 @@ class CheckClaudePluginsTest(unittest.TestCase):
         self.repo.marketplace_json(path="official/somewhere-else")
         self.assertFails(self.repo.run(), "git-subdir path")
 
+    def test_marketplace_source_not_git_subdir_fails(self):
+        self.repo.build_valid()
+        self.repo.marketplace_json(extra={"source": "./official/" + PLUGIN})
+        self.assertFails(self.repo.run(), "must be a git-subdir object")
+
+    def test_marketplace_entry_missing_fails(self):
+        self.repo.build_valid()
+        self.repo.marketplace_json(entry_name="other-plugin")
+        self.assertFails(self.repo.run(), "no plugins[] entry named")
+
     def test_invalid_version_fails(self):
         self.repo.build_valid()
         self.repo.plugin_json(version="1.0")

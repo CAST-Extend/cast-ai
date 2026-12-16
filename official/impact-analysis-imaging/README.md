@@ -103,4 +103,5 @@ To update automatically: `/plugin` → **Marketplaces** → `impact-analysis-ima
 **Troubleshooting**
 
 - *"CAST Imaging MCP server is not configured"* — no MCP server named `imaging` is registered. Add it and restart Claude Code.
+- Still on an old version after a release — run `/plugin marketplace update impact-analysis-imaging`, then restart Claude Code.
 - Use either the plugin or a copied `impact-analysis` skill folder, not both — otherwise two copies of the same skill are loaded.

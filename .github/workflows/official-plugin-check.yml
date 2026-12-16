@@ -32,8 +32,9 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          if git diff --quiet "$BASE_SHA" "$HEAD_SHA" -- official/; then
-            echo "No official/ changes - nothing to check." | tee -a "$GITHUB_STEP_SUMMARY"
+          # Include this workflow so a PR that only bumps the pinned CLI still runs every check.
+          if git diff --quiet "$BASE_SHA" "$HEAD_SHA" -- official/ .github/workflows/official-plugin-check.yml; then
+            echo "No official/ or workflow changes - nothing to check." | tee -a "$GITHUB_STEP_SUMMARY"
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
