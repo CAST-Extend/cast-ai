@@ -8,6 +8,7 @@ and this plugin uses [Semantic Versioning](https://semver.org/).
 ### Added
 
 - Claude Code plugin: install with `/plugin install impact-analysis-imaging`.
+- Antigravity plugin: install with `agy plugin install` and the plugin's GitHub folder URL.
 
 ### Changed
 

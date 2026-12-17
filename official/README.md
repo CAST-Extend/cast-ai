@@ -10,7 +10,7 @@ section for the different ways to get started.
 
 These do not require the GraphRAG capability.
 
-- [Impact Analysis — CAST Imaging](impact-analysis-imaging/) — also available as a [Claude Code plugin](impact-analysis-imaging/README.md#install-as-a-claude-code-plugin)
+- [Impact Analysis — CAST Imaging](impact-analysis-imaging/) — also available as a [Claude Code plugin](impact-analysis-imaging/README.md#install-as-a-claude-code-plugin) and an [Antigravity plugin](impact-analysis-imaging/README.md#install-as-an-antigravity-plugin)
 
 ## GraphRAG skills
 

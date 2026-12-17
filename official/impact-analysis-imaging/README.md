@@ -58,6 +58,7 @@ Developer prompt → object + application resolution → 8-step MCP query chain 
 |------|-------------|
 | `skills/impact-analysis/SKILL.md` | The skill — the full workflow |
 | `.claude-plugin/` | Claude Code plugin and marketplace manifests |
+| `.antigravity-plugin/` | Antigravity plugin manifest |
 | `CHANGELOG.md` | Plugin release history |
 | `LICENSE` | MIT license |
 
@@ -105,3 +106,18 @@ To update automatically: `/plugin` → **Marketplaces** → `impact-analysis-ima
 - *"CAST Imaging MCP server is not configured"* — no MCP server named `imaging` is registered. Add it and restart Claude Code.
 - Still on an old version after a release — run `/plugin marketplace update impact-analysis-imaging`, then restart Claude Code.
 - Use either the plugin or a copied `impact-analysis` skill folder, not both — otherwise two copies of the same skill are loaded.
+
+## Install as an Antigravity plugin
+
+```bash
+agy plugin install https://github.com/CAST-Extend/cast-ai-skills/tree/main/official/impact-analysis-imaging
+```
+
+Run the same command again to update. To remove it: `agy plugin uninstall impact-analysis-imaging`.
+
+**Use** — ask a question, or run the skill directly:
+
+```
+What breaks if I change OrderService in MyApp?
+/impact-analysis MyApp OrderService
+```
