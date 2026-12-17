@@ -8,7 +8,9 @@ plugin this script checks two things:
   metadata  The folder name, the plugin.json name, the marketplace.json name
             and the marketplace entry name all match; the version is semver;
             the marketplace entry sets no version of its own and its
-            git-subdir path points at this folder.
+            git-subdir path points at this folder. When the plugin also
+            ships .antigravity-plugin/plugin.json, its name must match the
+            folder and its version must equal the Claude plugin.json version.
   release   (only with --base) If a file Claude users receive changed since
             the base commit, plugin.json's version must be higher than at the
             base and CHANGELOG.md must have a "## [<version>]" heading.
@@ -31,6 +33,7 @@ import subprocess
 import sys
 
 PLUGIN_JSON = ".claude-plugin/plugin.json"
+ANTIGRAVITY_JSON = ".antigravity-plugin/plugin.json"
 SHIPPED_PATHS = (PLUGIN_JSON, "skills")
 
 SEMVER = re.compile(
@@ -136,6 +139,8 @@ def check_metadata(plugin_dir, repo_root, report):
         if parse_semver(plugin.get("version")) is None:
             report.fail(rel(repo_root, plugin_path), "version %r is not a valid semver (use MAJOR.MINOR.PATCH)" % plugin.get("version"))
 
+    check_antigravity_manifest(plugin_dir, repo_root, folder, plugin, report)
+
     if market is None:
         return
     market_rel = rel(repo_root, market_path)
@@ -155,6 +160,22 @@ def check_metadata(plugin_dir, repo_root, report):
         report.fail(market_rel, "the plugin entry source must be a git-subdir object")
     elif source.get("path") != folder_rel:
         report.fail(market_rel, "git-subdir path %r must be %r" % (source.get("path"), folder_rel))
+
+
+def check_antigravity_manifest(plugin_dir, repo_root, folder, plugin, report):
+    # Antigravity users update by reinstalling, so this manifest is not a
+    # shipped path for the release rule; it only has to stay in step.
+    path = os.path.join(plugin_dir, ANTIGRAVITY_JSON)
+    if not os.path.isfile(path):
+        return
+    manifest = load_json(path, report, repo_root)
+    if manifest is None:
+        return
+    path_rel = rel(repo_root, path)
+    if manifest.get("name") != folder:
+        report.fail(path_rel, "Antigravity plugin.json name %r must equal the folder name %r" % (manifest.get("name"), folder))
+    if plugin is not None and manifest.get("version") != plugin.get("version"):
+        report.fail(path_rel, "Antigravity plugin.json version %r must equal the Claude plugin.json version %r" % (manifest.get("version"), plugin.get("version")))
 
 
 def has_changed_shipped_files(plugin_dir, repo_root, base):
