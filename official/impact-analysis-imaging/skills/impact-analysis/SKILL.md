@@ -10,7 +10,7 @@ Produce complete, risk-scored impact reports by chaining CAST Imaging MCP tools.
 
 **Data source: CAST Imaging MCP only.** Do not search or read the local code during this analysis, not even to "verify" MCP results. The only local read allowed is a CAST Imaging tool's own definition, when your environment keeps tool definitions in files. The CAST Imaging server is the single source of truth. If MCP data shows 0 callers, 0 transactions, or 0 data graphs, that IS the answer.
 
-**Tool names.** This skill names each CAST Imaging tool by its base name, such as `applications` or `object_details`. Call it on the CAST Imaging server found in Step 0, whatever that server is named. In Claude Code the full name is `mcp__<server>__<tool>`, for example `mcp__CASTImaging__applications`; in Antigravity, call the tool by its server and tool name.
+**Tool names.** This skill refers to each CAST Imaging tool by its base name, such as `applications` or `object_details`. Call that tool on the CAST Imaging server found in Step 0, whatever the server is named and however your environment names its tools.
 
 ## Workflow
 

@@ -43,7 +43,7 @@ Developer prompt → object + application resolution → 8-step MCP query chain 
 ## Pre-requisites
 
 - CAST Imaging instance with MCP server enabled
-- AI coding assistant with MCP and Agent Skills support (Claude Code, GitHub Copilot, Cursor, Gemini CLI, Kiro)
+- AI coding assistant with MCP and Agent Skills support (tested with Claude Code and Antigravity)
 - CAST Imaging MCP server registered in your IDE settings, under any name (see [CAST MCP setup guide](https://doc.castsoftware.com/mcp-server/windows/))
 
 ## Limitations

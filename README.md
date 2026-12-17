@@ -52,8 +52,8 @@ your project" below instead. Each official skill is a single
 `skills/<skill-name>/` folder, so there's nothing else for the assistant to
 fetch.
 
-**Using Claude Code?** Official skills also install as plugins with
-`/plugin install` — see the skill's README, for example
+**Using Claude Code or Antigravity?** Official skills also install as
+plugins — see the skill's README, for example
 [Impact Analysis](official/impact-analysis-imaging/README.md#install-as-a-claude-code-plugin).
 
 ### Option 2: Manually wire it into your project
