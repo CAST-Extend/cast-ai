@@ -1,0 +1,22 @@
+{
+  "name": "impact-analysis-imaging",
+  "owner": {
+    "name": "CAST Software",
+    "url": "https://www.castsoftware.com"
+  },
+  "description": "CAST Impact Analysis for Claude Code: blast radius and risk scoring powered by CAST Imaging.",
+  "plugins": [
+    {
+      "name": "impact-analysis-imaging",
+      "description": "Risk-scored blast radius reports for any code object in a CAST Imaging application.",
+      "category": "development",
+      "homepage": "https://github.com/CAST-Extend/cast-ai-skills/tree/main/official/impact-analysis-imaging",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/CAST-Extend/cast-ai-skills.git",
+        "path": "official/impact-analysis-imaging",
+        "ref": "main"
+      }
+    }
+  ]
+}

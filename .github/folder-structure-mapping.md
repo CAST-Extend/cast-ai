@@ -25,9 +25,9 @@ route for a global/user-level setup with either of those two.
 ## Example: adding a second skill to a project that already has one
 
 The examples in the main README assume an empty project. In practice you
-likely already have at least one skill installed — here's what adding
-`impact-analysis-imaging` looks like for each tool when something else is
-already there. In every case: merge, don't replace, and only the new
+likely already have at least one skill installed — here's what adding a
+community skill (called `impact-analysis` in these examples) looks like for
+each tool when something else is already there. In every case: merge, don't replace, and only the new
 skill's own files are added.
 
 ### Claude Code
