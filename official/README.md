@@ -1,7 +1,7 @@
 # Official Skills
 
-Built and maintained by CAST. Each skill folder contains a standardized README
-with its prerequisites and package contents.
+Built and maintained by CAST. Each skill folder has a README that explains how to
+install and use it.
 
 New to skills? See the root README's [Using a skill](../README.md#using-a-skill)
 section for the different ways to get started.
@@ -10,7 +10,7 @@ section for the different ways to get started.
 
 These do not require the GraphRAG capability.
 
-- [Impact Analysis — CAST Imaging](impact-analysis-imaging/) — also available as a [Claude Code plugin](impact-analysis-imaging/README.md#install-as-a-claude-code-plugin)
+- [Impact Analysis — CAST Imaging](impact-analysis-imaging/) — also available as a [Claude Code plugin](impact-analysis-imaging/README.md#claude-code) and an [Antigravity plugin](impact-analysis-imaging/README.md#antigravity)
 
 ## GraphRAG skills
 

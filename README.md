@@ -29,7 +29,8 @@ The fastest way to get a skill working — no cloning, no copying folders by
 hand.
 
 **Before you start:** connect the CAST Imaging MCP server to your AI tool
-under the name `imaging` ([setup guide](https://doc.castsoftware.com/mcp-server/windows/)),
+under the name `imaging` (official skills accept any name;
+[setup guide](https://doc.castsoftware.com/mcp-server/windows/)),
 and make sure your application has been scanned.
 
 **Install.** Open your project and paste this into your AI tool's agent
@@ -51,9 +52,9 @@ your project" below instead. Each official skill is a single
 `skills/<skill-name>/` folder, so there's nothing else for the assistant to
 fetch.
 
-**Using Claude Code?** Official skills also install as plugins with
-`/plugin install` — see the skill's README, for example
-[Impact Analysis](official/impact-analysis-imaging/README.md#install-as-a-claude-code-plugin).
+**Using Claude Code or Antigravity?** Official skills also install as
+plugins — see the skill's README, for example
+[Impact Analysis](official/impact-analysis-imaging/README.md).
 
 ### Option 2: Manually wire it into your project
 

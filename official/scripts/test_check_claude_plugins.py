@@ -77,6 +77,9 @@ class PluginRepo:
             {"name": name, "owner": {"name": "Test"}, "plugins": [entry]},
         )
 
+    def antigravity_json(self, version="1.0.0", name=PLUGIN):
+        self.write_json(".antigravity-plugin/plugin.json", {"name": name, "version": version})
+
     def changelog(self, *versions):
         body = "# Changelog\n\n" + "".join("## [%s] - 2026-12-15\n\n- Change.\n\n" % v for v in versions)
         self.write("CHANGELOG.md", body)
@@ -155,6 +158,37 @@ class CheckClaudePluginsTest(unittest.TestCase):
         self.repo.build_valid()
         self.repo.marketplace_json(entry_name="other-plugin")
         self.assertFails(self.repo.run(), "no plugins[] entry named")
+
+    def test_matching_antigravity_manifest_passes(self):
+        self.repo.build_valid()
+        self.repo.antigravity_json()
+        self.assertPasses(self.repo.run())
+
+    def test_antigravity_version_mismatch_fails(self):
+        self.repo.build_valid()
+        self.repo.antigravity_json(version="1.0.1")
+        result = self.repo.run()
+        self.assertFails(result, "Antigravity plugin.json version '1.0.1'")
+        self.assertIn("'1.0.0'", result.stdout)
+
+    def test_antigravity_name_differs_from_folder_fails(self):
+        self.repo.build_valid()
+        self.repo.antigravity_json(name="other-name")
+        self.assertFails(self.repo.run(), "Antigravity plugin.json name")
+
+    def test_antigravity_manifest_invalid_json_fails(self):
+        self.repo.build_valid()
+        self.repo.write(".antigravity-plugin/plugin.json", "{not json")
+        self.assertFails(self.repo.run(), "invalid JSON")
+
+    def test_antigravity_only_change_needs_no_bump(self):
+        self.repo.build_valid()
+        self.repo.antigravity_json()
+        base = self.repo.commit("base")
+        self.repo.write_json(".antigravity-plugin/plugin.json",
+                             {"name": PLUGIN, "version": "1.0.0", "displayName": "Demo"})
+        self.repo.commit("antigravity metadata")
+        self.assertPasses(self.repo.run("--base", base))
 
     def test_invalid_version_fails(self):
         self.repo.build_valid()
