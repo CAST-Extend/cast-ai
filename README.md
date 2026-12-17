@@ -29,7 +29,8 @@ The fastest way to get a skill working — no cloning, no copying folders by
 hand.
 
 **Before you start:** connect the CAST Imaging MCP server to your AI tool
-under the name `imaging` ([setup guide](https://doc.castsoftware.com/mcp-server/windows/)),
+under the name `imaging` (official skills accept any name;
+[setup guide](https://doc.castsoftware.com/mcp-server/windows/)),
 and make sure your application has been scanned.
 
 **Install.** Open your project and paste this into your AI tool's agent

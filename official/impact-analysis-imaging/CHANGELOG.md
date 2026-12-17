@@ -13,6 +13,7 @@ and this plugin uses [Semantic Versioning](https://semver.org/).
 ### Changed
 
 - The skill is now one file, `skills/impact-analysis/SKILL.md`. To use it without the plugin, copy the `skills/impact-analysis/` folder.
+- The skill finds the CAST Imaging MCP server under any server name, not only `imaging`.
 
 ### Removed
 

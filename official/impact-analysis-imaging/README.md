@@ -44,7 +44,7 @@ Developer prompt → object + application resolution → 8-step MCP query chain 
 
 - CAST Imaging instance with MCP server enabled
 - AI coding assistant with MCP and Agent Skills support (Claude Code, GitHub Copilot, Cursor, Gemini CLI, Kiro)
-- MCP server registered as `imaging` in your IDE settings (see [CAST MCP setup guide](https://doc.castsoftware.com/mcp-server/windows/))
+- CAST Imaging MCP server registered in your IDE settings, under any name (see [CAST MCP setup guide](https://doc.castsoftware.com/mcp-server/windows/))
 
 ## Limitations
 
@@ -103,7 +103,7 @@ To update automatically: `/plugin` → **Marketplaces** → `impact-analysis-ima
 
 **Troubleshooting**
 
-- *"CAST Imaging MCP server is not configured"* — no MCP server named `imaging` is registered. Add it and restart Claude Code.
+- *"No CAST Imaging MCP server is available"* — no connected MCP server offers the CAST Imaging tools. Add the server (any name works) and restart Claude Code.
 - Still on an old version after a release — run `/plugin marketplace update impact-analysis-imaging`, then restart Claude Code.
 - Use either the plugin or a copied `impact-analysis` skill folder, not both — otherwise two copies of the same skill are loaded.
 
