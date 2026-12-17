@@ -139,7 +139,7 @@ def check_metadata(plugin_dir, repo_root, report):
         if parse_semver(plugin.get("version")) is None:
             report.fail(rel(repo_root, plugin_path), "version %r is not a valid semver (use MAJOR.MINOR.PATCH)" % plugin.get("version"))
 
-    check_antigravity_manifest(plugin_dir, repo_root, folder, plugin, report)
+    check_antigravity_manifest(plugin_dir, repo_root, plugin, report)
 
     if market is None:
         return
@@ -162,9 +162,8 @@ def check_metadata(plugin_dir, repo_root, report):
         report.fail(market_rel, "git-subdir path %r must be %r" % (source.get("path"), folder_rel))
 
 
-def check_antigravity_manifest(plugin_dir, repo_root, folder, plugin, report):
-    # Antigravity users update by reinstalling, so this manifest is not a
-    # shipped path for the release rule; it only has to stay in step.
+def check_antigravity_manifest(plugin_dir, repo_root, plugin, report):
+    folder = os.path.basename(plugin_dir)
     path = os.path.join(plugin_dir, ANTIGRAVITY_JSON)
     if not os.path.isfile(path):
         return
