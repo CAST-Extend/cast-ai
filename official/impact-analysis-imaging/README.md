@@ -10,12 +10,21 @@ Produces a complete, risk-scored blast radius report for any code object in a CA
 
 ### Claude Code
 
-```
-/plugin marketplace add https://raw.githubusercontent.com/CAST-Extend/cast-ai-skills/main/official/impact-analysis-imaging/.claude-plugin/marketplace.json
-/plugin install impact-analysis-imaging
-```
+Run each command separately inside Claude Code.
 
-Or from a terminal (Claude Code 2.1.292+):
+- Add the marketplace:
+
+  ```bash
+  /plugin marketplace add https://raw.githubusercontent.com/CAST-Extend/cast-ai-skills/main/official/impact-analysis-imaging/.claude-plugin/marketplace.json
+  ```
+
+- Install the plugin:
+
+  ```bash
+  /plugin install impact-analysis-imaging
+  ```
+
+Or install from a terminal in one step (Claude Code 2.1.292+):
 
 ```bash
 claude plugin install impact-analysis-imaging --marketplace https://raw.githubusercontent.com/CAST-Extend/cast-ai-skills/main/official/impact-analysis-imaging/.claude-plugin/marketplace.json
