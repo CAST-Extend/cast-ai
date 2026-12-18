@@ -19,13 +19,13 @@ provider adapters — see "Recommended" below), opened as a PR against
 `main`. CI checks that your changes stay within `community/`. A bot also
 leaves one (auto-updating, non-blocking) comment flagging any filenames
 that might conflict with something an adopter already has — informational
-only, it never blocks your PR. See [NAMING_GUIDELINES.md](NAMING_GUIDELINES.md).
+only, it never blocks your PR. See [NAMING_GUIDELINES.md](/.github/NAMING_GUIDELINES.md).
 
 There are two ways to actually do this:
 
 ### The easy way: GitHub's web editor
 
-1. Open the [`community/`](../community/) folder on GitHub. Click **Add file → Create new file**.
+1. Open the [`community/`](/community/) folder on GitHub. Click **Add file → Create new file**.
 2. For the file name, type `<your-skill-name>/README.md` (the `/` creates the
    folder). Paste in the [README template](#skill-readme-template).
 3. Scroll down, choose **Commit directly to a new branch**, then click
@@ -220,7 +220,7 @@ Provider adapters are optional — submit what you have. Other contributors can 
 
 - Skill names: lowercase, hyphen-separated.
 - Your skill's README states which AI tools it supports and any CAST capabilities it requires (for example GraphRAG).
-- See [NAMING_GUIDELINES.md](NAMING_GUIDELINES.md) for a voluntary naming convention (a `castsoftware-` prefix on file names you choose) that avoids silently overwriting a file an adopter already has.
+- See [NAMING_GUIDELINES.md](/.github/NAMING_GUIDELINES.md) for a voluntary naming convention (a `castsoftware-` prefix on file names you choose) that avoids silently overwriting a file an adopter already has.
 
 ## Questions
 

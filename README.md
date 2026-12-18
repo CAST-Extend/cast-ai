@@ -147,7 +147,7 @@ See [CONTRIBUTING.md](.github/CONTRIBUTING.md).
 
 ## Questions or want a skill that doesn't exist yet?
 
-Check [Discussions](../../discussions) — ask a question, or post what
+Check [Discussions](https://github.com/CAST-Extend/cast-ai-skills/discussions) — ask a question, or post what
 you're trying to do and see if someone's solved it or wants to pick it up.
 
 ## Questions
