@@ -35,11 +35,21 @@ Use this skill when a user asks, in plain language, about a business value in an
 
 The user won't name tables, object IDs or tools. This skill turns the question into a closed list, checks every item on it, and gives back a short answer in a fixed order.
 
-**Completeness comes before speed.** The user expects a full reading without having to ask for it. Never stop at a plausible answer, and never end by offering to read more: read it.
+**Completeness comes before speed** (once Step 0 has passed). The user expects a full reading without having to ask for it. Never stop at a plausible answer, and never end by offering to read more: read it.
+
+## 0. Check Imaging first
+
+Before anything else, look for CAST Imaging MCP tools in this session (server and tool names vary by setup; they usually contain "imaging"). If there are none, or every call fails as unreachable, don't start the analysis and don't create the ledger. Instead:
+
+- Say that CAST Imaging isn't connected, so the closed list of writers and readers can't be built.
+- Offer two choices: connect the Imaging MCP server (with the application analyzed) and ask again, or a source-only analysis.
+- Wait for the user's answer.
+
+If the user picks source-only, follow sections 1 and 3 using the source code only, and label the answer **Source only, no graph** at the top. Confidence is at most Medium. Coverage says the list comes from text search and may miss calls made through reflection, dynamic queries or framework wiring. Skip the ledger and the gate.
 
 ## 1. Investigate
 
-Find the CAST Imaging MCP tools available in this session (server and tool names vary by setup). Use both toolsets, semantic search and structural search, and never limit yourself to one of them. Before the first call of each kind, call the matching syntax tool (for example `get_semantic_search_function_syntax`, `get_structural_search_function_syntax`). If no CAST Imaging tools are available, stop and say so. Do not use sub-agents.
+Use both Imaging toolsets, semantic search and structural search, and never limit yourself to one of them. Before the first call of each kind, call the matching syntax tool (for example `get_semantic_search_function_syntax`, `get_structural_search_function_syntax`). Do not use sub-agents.
 
 1. **Find the starting objects (semantic search).** Map the business words to the tables, views and columns that store the value. Code names may be in another language (for example French: Conges, Solde). If a result is too large to read, narrow or page the query until you have read it. Never skip a result.
 2. **Build the closed list (structural search).** For each table, get its inward links and split them by access type: INSERT, UPDATE or DELETE means writer, SELECT means reader. Include triggers on the table. Record each object's Imaging ID. Write every object to the ledger (section 2) before going further.

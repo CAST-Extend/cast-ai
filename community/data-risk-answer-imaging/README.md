@@ -26,7 +26,8 @@ Demonstration only. Tested on one .NET / SQL Server application in Claude Code o
 
 ## Version
 
-1.0.0
+1.0.1
+- 1.0.1 — explicit Step 0: when CAST Imaging isn't connected, the skill stops, explains why, and offers a source-only analysis labelled as such.
 - 1.0.0 — initial release: closed list from the graph, mandatory source reading, ledger with gate, Stop hook, fixed answer format.
 
 ## Solution Description
