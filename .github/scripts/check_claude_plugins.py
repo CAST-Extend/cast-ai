@@ -17,9 +17,9 @@ plugin this script checks two things:
             Without a bump, Claude Code never offers users the update.
 
 Usage:
-    python3 official/scripts/check_claude_plugins.py                  check every plugin
-    python3 official/scripts/check_claude_plugins.py <plugin-dir> ... check specific plugins
-    python3 official/scripts/check_claude_plugins.py --base origin/main   also check the release rule
+    python3 .github/scripts/check_claude_plugins.py                  check every plugin
+    python3 .github/scripts/check_claude_plugins.py <plugin-dir> ... check specific plugins
+    python3 .github/scripts/check_claude_plugins.py --base origin/main   also check the release rule
 
 Run from anywhere inside the repository. Standard library only; works on
 Windows, macOS and Linux. Exits 1 when any check fails, 0 otherwise.
