@@ -10,4 +10,4 @@ permissions:
   - Read
 ---
 
-See [skills/transactional-review.md](../../../../../skills/transactional-review.md) for the full workflow.
+See [skills/transactional-review.md](../../../../skills/transactional-review.md) for the full workflow.
