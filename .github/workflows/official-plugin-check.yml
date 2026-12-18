@@ -33,9 +33,11 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          # Include this workflow so a PR that only bumps the pinned CLI still runs every check.
-          if git diff --quiet "$BASE_SHA" "$HEAD_SHA" -- official/ .github/workflows/official-plugin-check.yml; then
-            echo "No official/ or workflow changes - nothing to check." | tee -a "$GITHUB_STEP_SUMMARY"
+          # Include this workflow so a PR that only bumps the pinned CLI still runs every check,
+          # and the check script and its tests so a PR that only changes them is still tested.
+          if git diff --quiet "$BASE_SHA" "$HEAD_SHA" -- official/ .github/workflows/official-plugin-check.yml \
+              .github/scripts/check_claude_plugins.py .github/scripts/test_check_claude_plugins.py; then
+            echo "No official/, workflow or check-script changes - nothing to check." | tee -a "$GITHUB_STEP_SUMMARY"
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -43,7 +45,7 @@ jobs:
 
       - name: Test the check script
         if: steps.scope.outputs.changed == 'true'
-        run: python3 -m unittest discover -s official/scripts
+        run: python3 -m unittest discover -s .github/scripts
 
       - name: Check metadata and version bump
         if: steps.scope.outputs.changed == 'true'
@@ -51,7 +53,7 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           set -o pipefail
-          python3 official/scripts/check_claude_plugins.py --base "$BASE_SHA" | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 .github/scripts/check_claude_plugins.py --base "$BASE_SHA" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/setup-node@v4
         if: steps.scope.outputs.changed == 'true'

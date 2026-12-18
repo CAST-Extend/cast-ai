@@ -6,7 +6,7 @@ folder and runs the real script against it, so the assertions cover what a
 maintainer or CI actually sees: the exit code, the messages, and the files
 left on disk.
 
-Run with:  python3 -m unittest discover -s official/scripts
+Run with:  python3 -m unittest discover -s .github/scripts
 """
 
 import json
