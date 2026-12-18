@@ -4,6 +4,49 @@ We welcome contributions to `community/` — if you've built something useful
 with CAST Imaging, Highlight, or Gatekeeper and an AI assistant, we'd love to
 include it.
 
+## This repository is public
+
+Everything you push here is visible to anyone on the internet: files, commit
+messages, PR descriptions and comments, and every earlier commit in your PR.
+Deleting something in a later commit does **not** remove it from the history.
+Before you submit, take out:
+
+- **Secrets:** API keys, tokens, passwords, certificates, private keys and
+  connection strings, including the keys for your CAST Imaging, CAST Highlight
+  or MCP server.
+- **Customer information:** customer and project names, and anything taken from
+  a customer environment (real code, object or table names, screenshots,
+  analysis output). Use generic examples instead, such as "a retail
+  application".
+- **Internal or personal details:** internal host names, URLs and IP addresses,
+  personal email addresses, and file paths that contain a user name.
+- **Anything under NDA or marked confidential.**
+
+Use placeholders in examples, such as `<your-api-key>` or
+`https://<your-imaging-host>`.
+
+If you pushed a real secret by mistake, treat it as compromised: revoke or
+rotate it first, then contact m.yin@castsoftware.com so the history can be
+cleaned up.
+
+**Automated check.** A check called "Secret and private-info scan" runs on
+every pull request. It looks only at the lines your PR adds. It fails the PR if
+it finds something that looks like a real secret (private keys, cloud, GitHub,
+Slack or API tokens, a password inside a URL), and it lists softer signals
+(email addresses outside CAST, private IP addresses, internal host names,
+personal folder paths) without failing. It never prints the value it found, only
+the file, line and kind. It cannot recognise customer or project names, and a
+clean result is not a guarantee, so please check your files yourself. You can run
+the same check before you push (use `python` instead of `python3` on Windows):
+
+```
+python3 .github/scripts/check_secrets.py --staged      # changes you are about to commit
+python3 .github/scripts/check_secrets.py --all         # every file in your checkout
+```
+
+If a flagged value is clearly fake, add `secret-scan: ignore` in a comment on
+that line.
+
 ## How it works
 
 - `community/` — open to all contributors. No review is required and none is
@@ -16,16 +59,16 @@ include it.
 A skill submission is: a folder under `community/<your-skill-name>/`, a
 `README.md` using the template below, your skill files (and, ideally,
 provider adapters — see "Recommended" below), opened as a PR against
-`main`. CI checks that your changes stay within `community/`. A bot also
+`main`. CI checks that your changes stay within `community/` and scans them for secrets (see "This repository is public" above). A bot also
 leaves one (auto-updating, non-blocking) comment flagging any filenames
 that might conflict with something an adopter already has — informational
-only, it never blocks your PR. See [NAMING_GUIDELINES.md](NAMING_GUIDELINES.md).
+only, it never blocks your PR. See [NAMING_GUIDELINES.md](/.github/NAMING_GUIDELINES.md).
 
 There are two ways to actually do this:
 
 ### The easy way: GitHub's web editor
 
-1. Open the [`community/`](../community/) folder on GitHub. Click **Add file → Create new file**.
+1. Open the [`community/`](/community/) folder on GitHub. Click **Add file → Create new file**.
 2. For the file name, type `<your-skill-name>/README.md` (the `/` creates the
    folder). Paste in the [README template](#skill-readme-template).
 3. Scroll down, choose **Commit directly to a new branch**, then click
@@ -145,7 +188,7 @@ This layout is a recommendation, not a requirement — any working skill is welc
 CAST does not pre-review submissions, but may remove, without notice, anything that:
 - Violates GitHub's or CAST's acceptable use policies
 - Contains malicious code, security exploits, or content intended to harm users or systems
-- Infringes third-party IP, or contains secrets/credentials
+- Infringes third-party IP, or contains secrets, credentials, customer names or other private or confidential information
 
 ## Skill README template
 
@@ -213,14 +256,14 @@ community/<skill-name>/
   .kiro/        Kiro adapter
 ```
 
-Each adapter sits directly alongside `skills/` — same layout as `official/`.
+Each adapter sits directly alongside `skills/`.
 Provider adapters are optional — submit what you have. Other contributors can add adapters later.
 
 ## Recommended
 
 - Skill names: lowercase, hyphen-separated.
 - Your skill's README states which AI tools it supports and any CAST capabilities it requires (for example GraphRAG).
-- See [NAMING_GUIDELINES.md](NAMING_GUIDELINES.md) for a voluntary naming convention (a `castsoftware-` prefix on file names you choose) that avoids silently overwriting a file an adopter already has.
+- See [NAMING_GUIDELINES.md](/.github/NAMING_GUIDELINES.md) for a voluntary naming convention (a `castsoftware-` prefix on file names you choose) that avoids silently overwriting a file an adopter already has.
 
 ## Questions
 

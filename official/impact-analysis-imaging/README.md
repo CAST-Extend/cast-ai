@@ -2,63 +2,63 @@
 
 ## Executive Summary
 
-Produces a complete, risk-scored blast radius report for any code object in a CAST Imaging application. Developers and architects use it to assess the scope and risk of a change before touching code — answering "What breaks if I change X?" with deterministic data from CAST Imaging rather than guesswork or manual tracing.
+Produces a complete, risk-scored blast radius report for any code object in a CAST Imaging application. Developers and architects use it to assess the scope and risk of a change before touching code — answering "What breaks if I change X?" with deterministic data from CAST Imaging rather than guesswork or manual tracing. The report ends with a prioritized test plan, and the impacted objects can optionally be tagged in CAST Imaging.
 
-## CAST Use Case
+**You need:** a CAST Imaging instance with the MCP server enabled, added to your AI tool under any name ([setup guide](https://doc.castsoftware.com/mcp-server/windows/)), and a completed scan of the application.
 
-App maintenance & enhancement
+## Install
 
-## Target Users
+### Claude Code
 
-Application developer, Architect, Tech lead
+Run each command separately inside Claude Code.
 
-## Benefits
+- Add the marketplace:
 
-- Instant blast radius: callers, callees, transactions, data flows, and cross-application dependencies surfaced in seconds
-- Risk score calculated from CAST data — no subjective assessment
-- Prioritized test plan generated automatically alongside the report
-- Optional writeback: impacted objects tagged in CAST Imaging for visual blast radius exploration
+  ```bash
+  /plugin marketplace add https://raw.githubusercontent.com/CAST-Extend/cast-ai-skills/main/official/impact-analysis-imaging/.claude-plugin/marketplace.json
+  ```
 
-## Status
+- Install the plugin:
 
-Pilot-ready
+  ```bash
+  /plugin install impact-analysis-imaging
+  ```
 
-## Version
+Or install from a terminal in one step (Claude Code 2.1.292+):
 
-1.0.0
+```bash
+claude plugin install impact-analysis-imaging --marketplace https://raw.githubusercontent.com/CAST-Extend/cast-ai-skills/main/official/impact-analysis-imaging/.claude-plugin/marketplace.json
+```
 
-## Solution Description
+### Antigravity
 
-The skill queries CAST Imaging via MCP across 8 steps (parallelized where independent): MCP health check → object resolution → internal structure → inward/outward callers → transaction impact → data flow impact → cross-application dependencies. A weighted risk score (coupling + transaction criticality + data flow + cross-app penalty) classifies the change as LOW / MEDIUM / HIGH / CRITICAL.
+```bash
+agy plugin install https://github.com/CAST-Extend/cast-ai-skills/tree/main/official/impact-analysis-imaging
+```
 
-## Outputs Produced
+### Other AI tools
 
-- Structured impact report (markdown) with blast radius summary, risk level, critical paths, affected objects table, and recommended test plan
-- (Optional) Tags applied to all impacted objects in CAST Imaging
+Copy `skills/impact-analysis/` into your tool's skills folder, for example `.claude/skills/` in your project. See [Manually wire it into your project](../../README.md#option-2-manually-wire-it-into-your-project).
 
-## Workflow
+## Use
 
-Developer prompt → object + application resolution → 8-step MCP query chain → risk score calculation → impact report → (optional) writeback to CAST Imaging
+Ask a question:
 
-## Pre-requisites
+```
+What breaks if I change OrderService in MyApp?
+```
 
-- CAST Imaging instance with MCP server enabled
-- AI IDE / coding assistant with MCP support (Claude Code, GitHub Copilot, Cursor, Gemini Code Assist…)
-- MCP server registered as `imaging` in your IDE settings (see [CAST MCP setup guide](https://doc.castsoftware.com/mcp-server/windows/))
+Or run the skill directly: `/impact-analysis MyApp OrderService` (as a Claude Code plugin: `/impact-analysis-imaging:impact-analysis MyApp OrderService`).
 
-## Limitations
+## Update and uninstall
 
-- Requires a completed CAST Imaging scan of the target application
-- Cross-application impact is reported at application level only, not per object
-- Writeback of more than 50 objects requires explicit user confirmation
+| | Claude Code | Antigravity |
+|---|---|---|
+| Update | `/plugin marketplace update impact-analysis-imaging` | Run the install command again |
+| Uninstall | `/plugin uninstall impact-analysis-imaging`, then `/plugin marketplace remove impact-analysis-imaging` | `agy plugin uninstall impact-analysis-imaging` |
 
-## Package Contents
+## Troubleshooting
 
-| Path | Description |
-|------|-------------|
-| `skills/impact-analysis.md` | Core workflow — provider-agnostic, all providers reference this |
-| `.claude/` | Claude Code adapter — copy contents into your project root |
-| `.github/` | GitHub Copilot adapter — copy contents into your project root |
-| `.cursor/` | Cursor adapter — copy contents into your project root |
-| `.gemini/` | Gemini Code Assist adapter — copy contents into your project root |
-| `.kiro/` | Kiro adapter — copy contents into your project root |
+- *"No CAST Imaging MCP server is available"* — no connected MCP server offers the CAST Imaging tools. Add the server (any name works) and restart your AI tool.
+- Still on an old version after an update — restart your AI tool.
+- Use either the plugin or a copied `impact-analysis` folder, not both — otherwise the skill loads twice.

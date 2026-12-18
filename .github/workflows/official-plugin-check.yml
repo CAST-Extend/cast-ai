@@ -1,0 +1,101 @@
+name: Official plugin check
+
+# Blocking check for the Claude Code plugins under official/.
+# It runs on every PR so it can be made a required status check without
+# holding up PRs that never touch official/: those end at the first step.
+# For PRs that do touch official/ it fails when:
+#   - plugin or marketplace metadata is inconsistent,
+#   - files Claude users receive changed without a version bump and a
+#     CHANGELOG entry (Claude Code only offers updates when the version changes),
+#   - `claude plugin validate` rejects a plugin,
+#   - `agy plugin validate` rejects a plugin's Antigravity manifest.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  plugin-check:
+    name: Official plugin check
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect official/ changes
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          # Include this workflow so a PR that only bumps the pinned CLI still runs every check,
+          # and the check script and its tests so a PR that only changes them is still tested.
+          if git diff --quiet "$BASE_SHA" "$HEAD_SHA" -- official/ .github/workflows/official-plugin-check.yml \
+              .github/scripts/check_claude_plugins.py .github/scripts/test_check_claude_plugins.py; then
+            echo "No official/, workflow or check-script changes - nothing to check." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Test the check script
+        if: steps.scope.outputs.changed == 'true'
+        run: python3 -m unittest discover -s .github/scripts
+
+      - name: Check metadata and version bump
+        if: steps.scope.outputs.changed == 'true'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -o pipefail
+          python3 .github/scripts/check_claude_plugins.py --base "$BASE_SHA" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/setup-node@v4
+        if: steps.scope.outputs.changed == 'true'
+        with:
+          node-version: "20"
+
+      - name: Install Claude Code CLI (pinned)
+        if: steps.scope.outputs.changed == 'true'
+        # Pinned so a validator change cannot break CI without warning.
+        # Bump deliberately in its own PR.
+        run: npm install -g @anthropic-ai/claude-code@2.1.347
+
+      - name: Validate each plugin
+        if: steps.scope.outputs.changed == 'true'
+        run: |
+          status=0
+          for manifest in official/*/.claude-plugin/plugin.json; do
+            dir="${manifest%/.claude-plugin/plugin.json}"
+            echo "::group::claude plugin validate $dir"
+            claude plugin validate "$dir" || status=1
+            echo "::endgroup::"
+          done
+          exit $status
+
+      - name: Install Antigravity CLI
+        if: steps.scope.outputs.changed == 'true'
+        # Google's installer verifies the download's sha512 but cannot pin a
+        # version, so the version used is printed for traceability.
+        run: |
+          curl -fsSL https://antigravity.google/cli/install.sh | bash -s -- --dir "$RUNNER_TEMP/agy"
+          echo "$RUNNER_TEMP/agy" >> "$GITHUB_PATH"
+
+      - name: Validate each Antigravity manifest
+        if: steps.scope.outputs.changed == 'true'
+        run: |
+          agy --version
+          status=0
+          for manifest in official/*/.antigravity-plugin/plugin.json; do
+            [ -f "$manifest" ] || continue
+            dir="${manifest%/.antigravity-plugin/plugin.json}"
+            echo "::group::agy plugin validate $dir"
+            agy plugin validate "$dir" || status=1
+            echo "::endgroup::"
+          done
+          exit $status

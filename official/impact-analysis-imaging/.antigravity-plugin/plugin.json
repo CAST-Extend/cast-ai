@@ -1,0 +1,26 @@
+{
+  "name": "impact-analysis-imaging",
+  "displayName": "CAST Impact Analysis",
+  "version": "1.0.0",
+  "description": "Risk-scored blast radius reports for any code object in a CAST Imaging application: callers, callees, transactions, data flows, and cross-application dependencies, with a prioritized test plan.",
+  "suggestedPrompts": [
+    "What breaks if I change OrderService in MyApp?",
+    "Is it safe to remove the CUSTOMERS table in MyApp?",
+    "Who calls PaymentClient in MyApp?"
+  ],
+  "category": "Developer Tools",
+  "keywords": [
+    "cast",
+    "cast-imaging",
+    "impact-analysis",
+    "blast-radius",
+    "mcp"
+  ],
+  "author": {
+    "name": "CAST",
+    "url": "https://www.castsoftware.com"
+  },
+  "homepage": "https://github.com/CAST-Extend/cast-ai-skills/tree/main/official/impact-analysis-imaging",
+  "repository": "https://github.com/CAST-Extend/cast-ai-skills",
+  "license": "MIT"
+}

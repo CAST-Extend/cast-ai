@@ -29,7 +29,8 @@ The fastest way to get a skill working — no cloning, no copying folders by
 hand.
 
 **Before you start:** connect the CAST Imaging MCP server to your AI tool
-under the name `imaging` ([setup guide](https://doc.castsoftware.com/mcp-server/windows/)),
+under the name `imaging` (official skills accept any name;
+[setup guide](https://doc.castsoftware.com/mcp-server/windows/)),
 and make sure your application has been scanned.
 
 **Install.** Open your project and paste this into your AI tool's agent
@@ -47,10 +48,13 @@ What breaks if I change <object name> in <application name>?
 
 This depends on your assistant being able to browse the link live and
 write files into your project — if it can't, use "Manually wire it into
-your project" below instead. Each official skill's own adapter folder
-(`.claude/`, `.cursor/`, `.github/`, `.gemini/`, `.kiro/`) is self-contained,
-so there's nothing else for the assistant to fetch beyond the one folder
-matching your tool.
+your project" below instead. Each official skill is a single
+`skills/<skill-name>/` folder, so there's nothing else for the assistant to
+fetch.
+
+**Using Claude Code or Antigravity?** Official skills also install as
+plugins — see the skill's README, for example
+[Impact Analysis](official/impact-analysis-imaging/README.md).
 
 ### Option 2: Manually wire it into your project
 
@@ -58,19 +62,20 @@ matching your tool.
    doesn't need to sit near your own project.
 2. Browse [`official/`](official/) for the skill that fits your use case,
    and check its README for prerequisites.
-3. Copy your tool's folder into your own project's root (merge — don't
-   replace — if you already have one):
+3. Copy the folder inside the skill's `skills/` folder into your tool's
+   skills folder in your project (merge — don't replace — if it already
+   exists):
 
-   | Your tool            | Copy this folder |
-   |-----------------------|-------------------------|
-   | Claude Code           | `.claude/`              |
-   | GitHub Copilot        | `.github/`              |
-   | Cursor                | `.cursor/`              |
-   | Gemini Code Assist    | `.gemini/`              |
-   | Kiro                  | `.kiro/`                |
+   | Your tool      | Copy from the skill            | To your project                  |
+   |----------------|--------------------------------|----------------------------------|
+   | Claude Code    | `skills/<skill-name>/`         | `.claude/skills/<skill-name>/`   |
+   | GitHub Copilot | `skills/<skill-name>/`         | `.github/skills/<skill-name>/`   |
+   | Cursor         | `skills/<skill-name>/`         | `.cursor/skills/<skill-name>/`   |
+   | Gemini CLI     | `skills/<skill-name>/`         | `.gemini/skills/<skill-name>/`   |
+   | Kiro           | `skills/<skill-name>/`         | `.kiro/skills/<skill-name>/`     |
 
-   For example, using Claude Code, if your project already has one skill
-   installed and you're adding a second (merge, not replace):
+   For example, copying `official/impact-analysis-imaging/skills/impact-analysis/`
+   into a Claude Code project that already has another skill:
 
    | Before (your project) | After (your project) |
    |---|---|
@@ -78,28 +83,27 @@ matching your tool.
    | `├── src/` | `├── src/` |
    | `├── package.json` | `├── package.json` |
    | `└── .claude/` | `└── .claude/` |
-   | `    ├── commands/` | `    ├── commands/` |
-   | `    │   └── some-other-skill.md` | `    │   ├── some-other-skill.md` |
-   | `    └── skills/` | `    │   └── impact-analysis.md` |
-   | `        └── some-other-skill/` | `    └── skills/` |
-   | `            └── SKILL.md` | `        ├── some-other-skill/` |
-   | | `        │   └── SKILL.md` |
+   | `    └── skills/` | `    └── skills/` |
+   | `        └── some-other-skill/` | `        ├── some-other-skill/` |
+   | `            └── SKILL.md` | `        │   └── SKILL.md` |
    | | `        └── impact-analysis/` |
    | | `            └── SKILL.md` |
 
-   Only the two new `impact-analysis` files are added — everything already
+   Only the new `impact-analysis` folder is added — everything already
    there (`some-other-skill`, and anything else in `.claude/`) stays as-is.
+   To use a skill in every project with Claude Code, copy it into
+   `~/.claude/skills/` instead.
 
-   Each adapter is self-contained, so this also works at the user/global
-   level — see [this guide](.github/folder-structure-mapping.md) for
-   exactly where each tool's folder goes, at either level.
+   Community skills have their own layouts — follow the install steps in the
+   skill's README.
 4. Use it in your tool as you normally would — check the skill's own README
    if it needs a specific trigger phrase or command.
 
 ### Option 3: No IDE handy? Copy and paste directly
 
-Open a skill's `skills/<name>.md` file and paste it directly into any chat
-with CAST Imaging MCP access.
+Open a skill's workflow file — `skills/<name>/SKILL.md` for official skills,
+`skills/<name>.md` for community skills — and paste it directly into any
+chat with CAST Imaging MCP access.
 
 Working on something more experimental — hosted agents, multi-step
 workflows? CAST AI Lab is our gated R&D preview. Reach out to
@@ -107,7 +111,17 @@ m.yin@castsoftware.com for early access.
 
 ## Skill layout
 
-Every skill folder (`<skill-name>/`) follows this layout:
+Official skills (`official/<skill-name>/`):
+
+| Path | Contains |
+|---|---|
+| `README.md` | Standardized description (see template in `.github/CONTRIBUTING.md`) |
+| `skills/<skill-name>/SKILL.md` | The skill |
+| `.claude-plugin/` | Claude Code plugin files, when the skill is published as a plugin |
+| `CHANGELOG.md` | Release history |
+| `LICENSE` | License |
+
+Community skills (`community/<skill-name>/`) usually follow this layout:
 
 | Path | Contains |
 |---|---|
@@ -133,7 +147,7 @@ See [CONTRIBUTING.md](.github/CONTRIBUTING.md).
 
 ## Questions or want a skill that doesn't exist yet?
 
-Check [Discussions](../../discussions) — ask a question, or post what
+Check [Discussions](https://github.com/CAST-Extend/cast-ai-skills/discussions) — ask a question, or post what
 you're trying to do and see if someone's solved it or wants to pick it up.
 
 ## Questions
